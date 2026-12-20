@@ -68,3 +68,26 @@ nonisolated struct Choice: Decodable {
 nonisolated struct Delta: Decodable {
     let content: String?
 }
+
+/// 仅重放完整问答；中断或失败的一轮仍保留在界面，不传给模型。
+nonisolated enum ConversationHistory {
+    static func completedMessages(from messages: [ChatMessage]) -> [ChatCompletionMessage] {
+        var result: [ChatCompletionMessage] = []
+        var pendingUser: ChatMessage?
+        for message in messages {
+            switch message.role {
+            case .user:
+                pendingUser = message.status == .completed && !message.content.isEmpty ? message : nil
+            case .assistant:
+                if message.status == .completed, !message.content.isEmpty, let user = pendingUser {
+                    result.append(.init(role: .user, content: user.content))
+                    result.append(.init(role: .assistant, content: message.content))
+                }
+                pendingUser = nil
+            case .system:
+                break
+            }
+        }
+        return result
+    }
+}

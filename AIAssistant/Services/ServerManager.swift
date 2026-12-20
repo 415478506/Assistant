@@ -12,7 +12,7 @@ actor ServerManager {
     不要输出 Markdown 以外的排版约定，也不要解释你正在使用 Markdown。
     """
     
-    private let local = QwenService()
+    private let local = QwenService(modelName: "Qwen2.5-1.5B-Instruct")
     private let remote = RemoteService()
 
     private enum Route: Sendable {

@@ -2,7 +2,7 @@ import SwiftUI
 import MarkdownUI
 
 struct AssistantView: View {
-    @StateObject private var vm = AssistantVM()
+    @ObservedObject var vm: AssistantVM
     @State private var inputText = ""
 
     @Environment(\.colorScheme) private var colorScheme
@@ -43,7 +43,6 @@ struct AssistantView: View {
         }
         .background(background.ignoresSafeArea())
         .foregroundStyle(Color.primary)
-        .task { await vm.prepareModel() }
     }
 
     private var header: some View {
@@ -65,6 +64,7 @@ struct AssistantView: View {
             Circle()
                 .fill(vm.isLoading ? .orange : .green)
                 .frame(width: 8, height: 8)
+                .offset(x: 3)
             Text(vm.isPreparingModel ? "模型加载中" : (vm.isLoading ? "正在回复" : "在线"))
                 .font(.caption)
                 .foregroundStyle(.secondary)

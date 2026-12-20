@@ -23,13 +23,7 @@ class AssistantVM: ObservableObject {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isLoading else { return }
 
-        let history = messages.filter { message in
-            !message.content.isEmpty &&
-                (message.status == .completed || message.status == .paused)
-        }
-        let requestHistory = history.map {
-            ChatCompletionMessage(role: $0.role, content: $0.content)
-        }
+        let requestHistory = ConversationHistory.completedMessages(from: messages)
         let messagesForRequest = [ChatCompletionMessage(role: .system, content: ServerManager.systemPrompt)]
             + requestHistory + [ChatCompletionMessage(role: .user, content: text)]
         let request = StreamRequest(messages: messagesForRequest)
