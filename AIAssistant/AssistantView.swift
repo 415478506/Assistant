@@ -4,6 +4,7 @@ import MarkdownUI
 struct AssistantView: View {
     @ObservedObject var vm: AssistantVM
     @State private var inputText = ""
+    private let bottomAnchor = "chat-bottom"
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -17,32 +18,45 @@ struct AssistantView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-
-            if vm.messages.isEmpty {
-                welcome
-                Spacer(minLength: 0)
-            } else {
-                ScrollView {
-                    LazyVStack(spacing: 24) {
-                        ForEach(vm.messages) { message in
-                            messageRow(message)
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 28)
-                }
-                .defaultScrollAnchor(.bottom, for: .initialOffset)
-                .scrollDismissesKeyboard(.interactively)
-                .simultaneousGesture(
-                    DragGesture(minimumDistance: 12)
-                        .onChanged { _ in hideKeyboard() }
-                )
-            }
-
+            conversation
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             composer
         }
         .background(background.ignoresSafeArea())
         .foregroundStyle(Color.primary)
+    }
+
+    private var conversation: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                if vm.messages.isEmpty {
+                    welcome
+                } else {
+                    LazyVStack(spacing: 24) {
+                        ForEach(vm.messages) { message in
+                            messageRow(message)
+                        }
+                        Color.clear
+                            .frame(height: 1)
+                            .id(bottomAnchor)
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 28)
+                }
+            }
+            .defaultScrollAnchor(.bottom, for: .initialOffset)
+            .defaultScrollAnchor(.bottom, for: .sizeChanges)
+            .defaultScrollAnchor(.top, for: .alignment)
+            // 短内容也允许拖动；由系统在开始滚动时收起键盘，不手动清除焦点。
+            .scrollBounceBehavior(.always, axes: .vertical)
+            .scrollDismissesKeyboard(.immediately)
+            .onChange(of: vm.messages.last?.id) { _, _ in
+                proxy.scrollTo(bottomAnchor, anchor: .bottom)
+            }
+            // 键盘改变可视高度时交给 sizeChanges 锚点处理，避免逐帧强制 scrollTo。
+
+        }
     }
 
     private var header: some View {
@@ -271,14 +285,6 @@ struct AssistantView: View {
             }
     }
 
-    private func hideKeyboard() {
-        UIApplication.shared.sendAction(
-            #selector(UIResponder.resignFirstResponder),
-            to: nil,
-            from: nil,
-            for: nil
-        )
-    }
 
 }
 

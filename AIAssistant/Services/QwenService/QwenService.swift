@@ -8,16 +8,6 @@ import CoreAILanguageModels
 import Foundation
 import FoundationModels
 
-@Generable
-struct Answer {
-    @Guide(description: "回答内容")
-    let content: String
-    @Guide(description: "是否需要调用工具")
-    let needTool: Bool
-    @Guide(description: "工具名称，不需要时为空")
-    let toolName: String?
-}
-
 enum AIModelError: LocalizedError {
     case notAvailable
     case modelResourceMissing
@@ -25,6 +15,7 @@ enum AIModelError: LocalizedError {
     case nonIncrementalResponse
     case repetitiveResponse
     case invalidMessages
+    case toolCallingUnavailable
     var errorDescription: String? {
         switch self {
         case .notAvailable: return "系统模型不可用"
@@ -33,6 +24,7 @@ enum AIModelError: LocalizedError {
         case .nonIncrementalResponse: return "模型返回的文本无法追加"
         case .repetitiveResponse: return "检测到模型连续重复生成，已停止，请重试"
         case .invalidMessages: return "消息列表必须以用户消息结尾"
+        case .toolCallingUnavailable: return "当前模型或 tokenizer 未识别出工具调用格式"
         }
     }
 }
@@ -41,14 +33,17 @@ enum AIModelError: LocalizedError {
 @available(iOS 27.0, macOS 27.0, *)
 actor QwenService {
     private let modelName: String
+    private let tools: [any Tool]
     private var coreAIModel: CoreAILanguageModel?
     private var loadTask: Task<CoreAILanguageModel, Error>?
     private var generationTask: Task<Void, Never>?
 
     init(
-        modelName: String = "Qwen2.5-1.5B-Instruct"
+        modelName: String = "Qwen2.5-1.5B-Instruct",
+        tools: [any Tool] = []
     ) {
         self.modelName = modelName
+        self.tools = tools
     }
 }
 
@@ -63,7 +58,6 @@ extension QwenService {
         return AsyncThrowingStream { continuation in
             let task = Task {
                 if let previousTask { await previousTask.value }
-                var snapshots = 0
                 var emittedCharacters = 0
                 do {
                     try Task.checkCancellation()
@@ -79,31 +73,24 @@ extension QwenService {
                         maximumResponseTokens: 2048
                     )
 
-                    // 会话会应用模型的聊天模板，当前问题只传原文。
                     var responseText = QwenResponseText()
-
-                    print("[Qwen] starting response, messages=\(request.messages.count), promptCharacters=\(currentMessage.content.count)")
-                    for try await snapshot in session.streamResponse(
-                        to: currentMessage.content,
-                        generating: Answer.self,
-                        options: options,
-                    ) {
+                    let responseStart = ContinuousClock.now
+                    for try await snapshot in session.streamResponse(to: currentMessage.content, options: options) {
                         try Task.checkCancellation()
-                        snapshots += 1
-                        let answer = snapshot.content
-                        print("[Qwen] response \(snapshot)")
-                        guard let delta = try responseText.append(snapshot: answer.content ?? "") else { continue }
+                        guard let delta = try responseText.append(snapshot: snapshot.content) else { continue }
                         continuation.yield(delta)
                         emittedCharacters += delta.count
                     }
 
-                    print("[Qwen] response finished, snapshots=\(snapshots), characters=\(emittedCharacters)")
+                    print("[Qwen] response completed: \(emittedCharacters) chars, \(elapsedSeconds(since: responseStart))s")
                     continuation.finish()
                 } catch {
 
                     if Task.isCancelled {
+                        print("[Qwen] response cancelled: \(emittedCharacters) chars")
                         continuation.finish()
                     } else {
+                        print("[Qwen] response failed: \(errorSummary(error))")
                         continuation.finish(throwing: error)
                     }
                 }
@@ -121,15 +108,8 @@ extension QwenService {
     /// 提前把本地模型加载好。首次加载要为 Neural Engine 特化编译（耗时较长），
     /// 由 App 启动任务触发，聊天请求复用同一实例及其加载任务。
     func prewarm() async {
-        if case .available = SystemLanguageModel.default.availability { return }
-        do {
-            _ = try await loadCoreAIModel()
-        } catch {
-            print("error: \(error)")
-            print("localizedDescription: \(error.localizedDescription)")
-            print("mirror: \(Mirror(reflecting: error))")
-
-        }
+        // 加载失败由加载器记录；下次请求可以重试。
+        _ = try? await loadCoreAIModel()
     }
 
     private var localModelURL: URL? {
@@ -142,23 +122,21 @@ extension QwenService {
         if let model = coreAIModel { return model }
         if let loadTask { return try await loadTask.value }
         guard let modelURL = localModelURL else {
+            print("[Qwen] model resource missing: \(modelName)")
             throw AIModelError.modelResourceMissing
         }
         let task = Task {
             let start = ContinuousClock.now
             do {
-                print("[Qwen] opening model at \(modelURL.path)")
-                print("[Qwen] initializing tokenizer")
+                print("[Qwen] loading model: \(modelURL.lastPathComponent)")
                 let model = try await CoreAILanguageModel(
                     resourcesAt: modelURL,
                     mode: .eager
                 )
-                print("[Qwen] engine ready in \(start.duration(to: .now))")
+                print("[Qwen] model ready: \(elapsedSeconds(since: start))s, tools=\(tools.map { $0.name })")
                 return model
             } catch {
-                print("error: \(error)")
-                print("localizedDescription: \(error.localizedDescription)")
-                print("mirror: \(Mirror(reflecting: error))")
+                print("[Qwen] model load failed: \(errorSummary(error))")
                 throw error
             }
         }
@@ -192,23 +170,32 @@ extension QwenService {
 extension QwenService {
     private func makeSession(request: StreamRequest) async throws -> LanguageModelSession {
         try Task.checkCancellation()
-        let systemModel = SystemLanguageModel.default
-        let useSystemModel: Bool
-        if case .available = systemModel.availability {
-            useSystemModel = true
-        } else {
-            useSystemModel = false
-        }
         let transcript = makeTranscript(request: request)
-
-        if useSystemModel {
-            print("[Qwen] backend = SystemLanguageModel")
-            return LanguageModelSession(model: systemModel, transcript: transcript)
-        }
-
-        print("[Qwen] backend = CoreAI, kvCacheStrategy=auto")
         let localModel = try await loadCoreAIModel()
-        return LanguageModelSession(model: localModel, transcript: transcript)
+        let supportsTools = localModel.capabilities.contains(.toolCalling)
+        guard tools.isEmpty || supportsTools else { throw AIModelError.toolCallingUnavailable }
+        return makeToolSession(model: QwenLanguageModel(base: localModel), transcript: transcript, request: request)
+    }
+
+    private func makeToolSession<M: LanguageModel>(model: M, transcript: Transcript, request: StreamRequest) -> LanguageModelSession {
+        var instructions: [String] = []
+        let history = transcript.filter { entry in
+            if case .instructions(let value) = entry {
+                instructions += value.segments.compactMap { segment in
+                    if case .text(let text) = segment { return text.content }
+                    return nil
+                }
+                return false
+            }
+            return true
+        }
+        let required = ToolRequirement.requiresTool(
+            for: request.messages.last?.content ?? "", tools: tools
+        )
+        print("[Qwen] request: messages=\(request.messages.count), toolMode=\(required ? "required→allowed" : "allowed")")
+        return LanguageModelSession(profile: QwenToolProfile(
+            model: model, tools: tools, instructions: instructions.joined(separator: "\n"), requiresTool: required
+        ), history: history)
     }
 
     private func makeTranscript(request: StreamRequest) -> Transcript {
@@ -222,6 +209,22 @@ extension QwenService {
                 entries.append(.prompt(.init(segments: segments)))
             case .assistant:
                 entries.append(.response(.init(assetIDs: [], segments: segments)))
+            }
+        }
+        if !tools.isEmpty {
+            let toolInstructions: Transcript.Segment = .text(.init(content:
+                "实时信息和业务数据先调用工具，按结果回答；失败如实说明，不编造。普通对话直接回答。"
+            ))
+            if case .instructions = entries.first {
+                // 合并到同一条系统消息中，避免模型模板覆盖工具定义。
+                if case .instructions(let instructions) = entries.removeFirst() {
+                    entries.insert(.instructions(.init(
+                        segments: instructions.segments + [toolInstructions],
+                        toolDefinitions: instructions.toolDefinitions
+                    )), at: 0)
+                }
+            } else {
+                entries.insert(.instructions(.init(segments: [toolInstructions], toolDefinitions: [])), at: 0)
             }
         }
         return Transcript(entries: entries)
@@ -257,5 +260,21 @@ nonisolated struct QwenResponseText {
             }) { return true }
         }
         return false
+    }
+}
+
+// MARK: - 日志格式
+
+@available(iOS 27.0, macOS 27.0, *)
+private extension QwenService {
+    func elapsedSeconds(since start: ContinuousClock.Instant) -> String {
+        let duration = start.duration(to: .now).components
+        let seconds = Double(duration.seconds) + Double(duration.attoseconds) / 1e18
+        return String(format: "%.2f", seconds)
+    }
+
+    func errorSummary(_ error: any Error) -> String {
+        let native = error as NSError
+        return "\(native.domain)(\(native.code)): \(native.localizedDescription)"
     }
 }

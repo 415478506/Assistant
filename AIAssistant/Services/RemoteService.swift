@@ -185,7 +185,7 @@ actor RemoteService {
             let decoded = try JSONDecoder().decode(StreamResponse.self, from: data)
             return decoded
         } catch {
-            print("json decode error: \(error)")
+            print("[Remote] response decode failed: \(error)")
             return nil
         }
     }

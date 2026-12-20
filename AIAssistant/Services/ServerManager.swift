@@ -1,4 +1,5 @@
 import Foundation
+import FoundationModels
 
 @available(iOS 27.0, macOS 27.0, *)
 actor ServerManager {
@@ -12,8 +13,14 @@ actor ServerManager {
     不要输出 Markdown 以外的排版约定，也不要解释你正在使用 Markdown。
     """
     
-    private let local = QwenService(modelName: "Qwen2.5-1.5B-Instruct")
+    private let tools: [any Tool]
+    private let local: QwenService
     private let remote = RemoteService()
+
+    init(tools: [any Tool] = [CurrentTimeTool()]) {
+        self.tools = tools
+        self.local = QwenService(modelName: "Qwen2.5-1.5B-Instruct", tools: tools)
+    }
 
     private enum Route: Sendable {
         case local
@@ -47,25 +54,27 @@ actor ServerManager {
         try Task.checkCancellation()
         guard request.messages.last?.role == .user else { throw AIModelError.invalidMessages }
 
-        switch selectRoute(request: request) {
+        let route = selectRoute(request: request)
+        print("[ServerManager] route = \(route)")
+        switch route {
         case .local:
-            print("[ServerManager] route = local")
             var emitted = false
-            var emittedChars = 0
             do {
                 let stream = await local.streamDelta(request: request)
                 for try await delta in stream {
                     try Task.checkCancellation()
                     guard !delta.isEmpty else { continue }
                     emitted = true
-                    emittedChars += delta.count
                     continuation.yield(delta)
                 }
                 try Task.checkCancellation()
-                print("[ServerManager] local stream ended, \(emittedChars) chars forwarded")
                 if !emitted { throw ServerManagerError.emptyResponse }
             } catch {
                 if Task.isCancelled || error is CancellationError { throw CancellationError() }
+                // 必须查询业务工具的请求失败时直接报告，避免远程猜测或重复执行。
+                if let prompt = request.messages.last?.content, ToolRequirement.requiresTool(for: prompt, tools: tools) {
+                    throw error
+                }
                 // 已输出正文时不自动改用远程，避免重复或拼接两份答案。
                 guard !emitted else { throw error }
                 print("[ServerManager] 本地生成失败，转用远程服务：\(error)")
@@ -95,6 +104,10 @@ actor ServerManager {
     }
 
     private func selectRoute(request: StreamRequest) -> Route {
+        // 必须使用已注册工具的请求交给本地会话，最终回答由模型生成。
+        if let prompt = request.messages.last?.content, ToolRequirement.requiresTool(for: prompt, tools: tools) {
+            return .local
+        }
         switch ProcessInfo.processInfo.thermalState {
         case .serious, .critical:
             return .remote
@@ -114,6 +127,7 @@ actor ServerManager {
             return true
         }
         let complexTerms = [
+            "时间",
             "架构", "重构", "算法", "推导", "证明", "并发", "排查", "优化性能",
             "分步骤", "多步骤", "复杂", "architecture", "refactor", "debug", "algorithm"
         ]
