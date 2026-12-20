@@ -8,6 +8,16 @@ import CoreAILanguageModels
 import Foundation
 import FoundationModels
 
+@Generable
+struct Answer {
+    @Guide(description: "回答内容")
+    let content: String
+    @Guide(description: "是否需要调用工具")
+    let needTool: Bool
+    @Guide(description: "工具名称，不需要时为空")
+    let toolName: String?
+}
+
 enum AIModelError: LocalizedError {
     case notAvailable
     case modelResourceMissing
@@ -75,11 +85,14 @@ extension QwenService {
                     print("[Qwen] starting response, messages=\(request.messages.count), promptCharacters=\(currentMessage.content.count)")
                     for try await snapshot in session.streamResponse(
                         to: currentMessage.content,
-                        options: options
+                        generating: Answer.self,
+                        options: options,
                     ) {
                         try Task.checkCancellation()
                         snapshots += 1
-                        guard let delta = try responseText.append(snapshot: snapshot.content) else { continue }
+                        let answer = snapshot.content
+                        print("[Qwen] response \(snapshot)")
+                        guard let delta = try responseText.append(snapshot: answer.content ?? "") else { continue }
                         continuation.yield(delta)
                         emittedCharacters += delta.count
                     }
