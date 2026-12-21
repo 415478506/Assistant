@@ -101,6 +101,7 @@ actor RemoteService {
 
     private func makeRequest(request: StreamRequest, lastEventID: String?) throws -> URLRequest {
         var urlRequest = URLRequest(url: url)
+        urlRequest.timeoutInterval = 30 // 秒；控制请求等待超时，不是整个流的总时长。
         urlRequest.httpMethod = "POST"
         urlRequest.setValue("text/event-stream", forHTTPHeaderField: "Accept")
         urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")

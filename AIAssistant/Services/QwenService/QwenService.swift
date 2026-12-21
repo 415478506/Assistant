@@ -51,7 +51,7 @@ actor QwenService {
 
 @available(iOS 27.0, macOS 27.0, *)
 extension QwenService {
-    func streamDelta(request: StreamRequest) -> AsyncThrowingStream<String, Error> {
+    func streamDelta(request: StreamRequest, maximumResponseTokens: Int = 2048) -> AsyncThrowingStream<String, Error> {
         // 共享引擎带有可变 KV 状态；新请求先取消并等待上一轮完全退出。
         let previousTask = generationTask
         previousTask?.cancel()
@@ -70,16 +70,16 @@ extension QwenService {
                     try Task.checkCancellation()
                     let options = GenerationOptions(
                         temperature: 0.6,
-                        maximumResponseTokens: 2048
+                        maximumResponseTokens: maximumResponseTokens
                     )
-
                     var responseText = QwenResponseText()
                     let responseStart = ContinuousClock.now
                     for try await snapshot in session.streamResponse(to: currentMessage.content, options: options) {
                         try Task.checkCancellation()
-                        guard let delta = try responseText.append(snapshot: snapshot.content) else { continue }
-                        continuation.yield(delta)
-                        emittedCharacters += delta.count
+                        if let delta = try responseText.append(snapshot: snapshot.content) {
+                            continuation.yield(delta)
+                            emittedCharacters += delta.count
+                        }
                     }
 
                     print("[Qwen] response completed: \(emittedCharacters) chars, \(elapsedSeconds(since: responseStart))s")
@@ -127,8 +127,10 @@ extension QwenService {
         }
         let task = Task {
             let start = ContinuousClock.now
+            let stage = "模型初始化（tokenizer、引擎及 warmup）"
             do {
                 print("[Qwen] loading model: \(modelURL.lastPathComponent)")
+                try Task.checkCancellation()
                 let model = try await CoreAILanguageModel(
                     resourcesAt: modelURL,
                     mode: .eager
@@ -136,7 +138,7 @@ extension QwenService {
                 print("[Qwen] model ready: \(elapsedSeconds(since: start))s, tools=\(tools.map { $0.name })")
                 return model
             } catch {
-                print("[Qwen] model load failed: \(errorSummary(error))")
+                print("[Qwen] model load failed: stage=\(stage), elapsed=\(elapsedSeconds(since: start))s, OS=\(ProcessInfo.processInfo.operatingSystemVersionString), error=\(errorSummary(error))")
                 throw error
             }
         }
@@ -274,7 +276,13 @@ private extension QwenService {
     }
 
     func errorSummary(_ error: any Error) -> String {
-        let native = error as NSError
-        return "\(native.domain)(\(native.code)): \(native.localizedDescription)"
+        var current: NSError? = error as NSError
+        var descriptions: [String] = []
+        for _ in 0..<4 {
+            guard let native = current else { break }
+            descriptions.append("\(native.domain)(\(native.code)): \(native.localizedDescription), infoKeys=\(native.userInfo.keys.sorted())")
+            current = native.userInfo[NSUnderlyingErrorKey] as? NSError
+        }
+        return descriptions.joined(separator: " → ")
     }
 }

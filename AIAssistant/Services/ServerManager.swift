@@ -16,10 +16,11 @@ actor ServerManager {
     private let tools: [any Tool]
     private let local: QwenService
     private let remote = RemoteService()
-
+    private let rag = DocumentRAGService()
+    
     init(tools: [any Tool] = [CurrentTimeTool()]) {
         self.tools = tools
-        self.local = QwenService(modelName: "Qwen2.5-1.5B-Instruct", tools: tools)
+        self.local = QwenService(modelName: "qwen2_5_1_5b_instruct_4bit_weight_palettized_group8_static", tools: tools)
     }
 
     private enum Route: Sendable {
@@ -54,23 +55,48 @@ actor ServerManager {
         try Task.checkCancellation()
         guard request.messages.last?.role == .user else { throw AIModelError.invalidMessages }
 
-        let route = selectRoute(request: request)
+        let userQuery = request.messages.last?.content ?? ""
+        let requiresTool = ToolRequirement.requiresTool(for: userQuery, tools: tools)
+        let documentPrompt = try await makeDocumentPrompt(
+            request: request,
+            query: userQuery,
+            requiresTool: requiresTool
+        )
+        let modelRequest = documentPrompt?.request ?? request
+        let route: Route = documentPrompt == nil ? selectRoute(request: request) : .local
+        if let documentPrompt {
+            let promptCharacters = documentPrompt.request.messages.reduce(0) { $0 + $1.content.count }
+            print("""
+            [RAG] grounded
+              sources: \(documentPrompt.sourceCount)
+              messages: \(documentPrompt.request.messages.count)
+              promptCharacters: \(promptCharacters)
+            """)
+        }
         print("[ServerManager] route = \(route)")
         switch route {
         case .local:
             var emitted = false
+            var documentAnswer = ""
             do {
-                let stream = await local.streamDelta(request: request)
+                let stream = await local.streamDelta(request: modelRequest, maximumResponseTokens: documentPrompt == nil ? 2048 : 768)
                 for try await delta in stream {
                     try Task.checkCancellation()
                     guard !delta.isEmpty else { continue }
                     emitted = true
+                    if documentPrompt != nil { documentAnswer += delta }
                     continuation.yield(delta)
                 }
                 try Task.checkCancellation()
                 if !emitted { throw ServerManagerError.emptyResponse }
+                if let documentPrompt {
+                    let sources = documentPrompt.references(citedIn: documentAnswer)
+                    if !sources.isEmpty { continuation.yield(sources) }
+                }
             } catch {
                 if Task.isCancelled || error is CancellationError { throw CancellationError() }
+                // 文档内容仅在本机使用，失败不发送到远程服务。
+                if documentPrompt != nil { throw error }
                 // 必须查询业务工具的请求失败时直接报告，避免远程猜测或重复执行。
                 if let prompt = request.messages.last?.content, ToolRequirement.requiresTool(for: prompt, tools: tools) {
                     throw error
@@ -83,6 +109,16 @@ actor ServerManager {
         case .remote:
             try await streamRemote(request: request, continuation: continuation)
         }
+    }
+
+    private func makeDocumentPrompt(
+        request: StreamRequest,
+        query: String,
+        requiresTool: Bool
+    ) async throws -> DocumentChatPrompt? {
+        guard !requiresTool, DocumentRetrievalPolicy.shouldRetrieve(for: request) else { return nil }
+        guard let hits = try await rag.retrieveForChat(query) else { return nil }
+        return try DocumentChatPrompt.make(request: request, hits: hits)
     }
 
     private func streamRemote(

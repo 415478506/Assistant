@@ -4,6 +4,9 @@ import MarkdownUI
 struct AssistantView: View {
     @ObservedObject var vm: AssistantVM
     @State private var inputText = ""
+    @State private var showsDocuments = false
+    @State private var importedDocument: ImportedDocument?
+    @FocusState private var isInputFocused: Bool
     private let bottomAnchor = "chat-bottom"
 
     @Environment(\.colorScheme) private var colorScheme
@@ -19,12 +22,13 @@ struct AssistantView: View {
         VStack(spacing: 0) {
             header
             conversation
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
             composer
         }
         .background(background.ignoresSafeArea())
         .foregroundStyle(Color.primary)
+        .sheet(isPresented: $showsDocuments) {
+            DocumentImportView(document: $importedDocument)
+        }
     }
 
     private var conversation: some View {
@@ -48,14 +52,15 @@ struct AssistantView: View {
             .defaultScrollAnchor(.bottom, for: .initialOffset)
             .defaultScrollAnchor(.bottom, for: .sizeChanges)
             .defaultScrollAnchor(.top, for: .alignment)
-            // 短内容也允许拖动；由系统在开始滚动时收起键盘，不手动清除焦点。
             .scrollBounceBehavior(.always, axes: .vertical)
-            .scrollDismissesKeyboard(.immediately)
+            .scrollDismissesKeyboard(.never)
+            // 点列表空白处收起键盘；手势只挂在列表上，不覆盖下方输入框。
+            .onTapGesture {
+                isInputFocused = false
+            }
             .onChange(of: vm.messages.last?.id) { _, _ in
                 proxy.scrollTo(bottomAnchor, anchor: .bottom)
             }
-            // 键盘改变可视高度时交给 sizeChanges 锚点处理，避免逐帧强制 scrollTo。
-
         }
     }
 
@@ -75,6 +80,15 @@ struct AssistantView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
+            Button {
+                isInputFocused = false
+                showsDocuments = true
+            } label: {
+                Image(systemName: "doc.text")
+                    .frame(width: 36, height: 36)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
             Circle()
                 .fill(vm.isLoading ? .orange : .green)
                 .frame(width: 8, height: 8)
@@ -99,7 +113,7 @@ struct AssistantView: View {
                 .background(iconBackground, in: RoundedRectangle(cornerRadius: 20))
             Text("有什么可以帮你？")
                 .font(.title2.weight(.semibold))
-            Text("你可以向我提问、 brainstorm 想法，或一起解决问题。")
+            Text("你可以向我提问、想法，或一起解决问题。")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -173,7 +187,7 @@ struct AssistantView: View {
     private var composer: some View {
         HStack(alignment: .bottom, spacing: 10) {
             TextField("给 AI 助手发送消息…", text: $inputText, axis: .vertical)
-                .lineLimit(1...5)
+                .focused($isInputFocused)
                 .textFieldStyle(.plain)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
