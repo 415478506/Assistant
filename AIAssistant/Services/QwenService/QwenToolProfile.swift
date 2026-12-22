@@ -13,7 +13,7 @@ extension SessionPropertyValues {
     }
 }
 
-/// 首个工具调用前 required，之后 allowed，让模型根据结果回答。
+/// 首个工具调用前 required；单一必需工具执行后关闭工具调用，进入正文回答。
 @available(iOS 27.0, macOS 27.0, *)
 nonisolated struct QwenToolProfile<M: LanguageModel>: LanguageModelSession.DynamicProfile, Sendable {
     let model: M
@@ -31,13 +31,18 @@ nonisolated struct QwenToolProfile<M: LanguageModel>: LanguageModelSession.Dynam
         self.toolCallCount = .init(\.qwenToolCallCount)
     }
 
+    private var completedSingleRequiredTool: Bool {
+        requiresTool && tools.count == 1 && toolCallCount.wrappedValue > 0
+    }
+
     var body: some LanguageModelSession.DynamicProfile {
         Profile {
             Instructions(instructions)
             tools
         }
         .model(model)
-        .toolCallingMode(requiresTool && toolCallCount.wrappedValue == 0 ? .required : .allowed)
+        .toolCallingMode(tools.isEmpty || completedSingleRequiredTool ? .disallowed
+            : (requiresTool && toolCallCount.wrappedValue == 0 ? .required : .allowed))
         .onToolCall {
             guard toolCallCount.wrappedValue < 3 else { throw ToolFlowError.tooManyCalls }
             toolCallCount.wrappedValue += 1

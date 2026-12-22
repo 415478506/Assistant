@@ -8,39 +8,23 @@ import CoreAILanguageModels
 import Foundation
 import FoundationModels
 
-enum AIModelError: LocalizedError {
-    case notAvailable
-    case modelResourceMissing
-    case taskCancelled
-    case nonIncrementalResponse
-    case repetitiveResponse
-    case invalidMessages
-    case toolCallingUnavailable
-    var errorDescription: String? {
-        switch self {
-        case .notAvailable: return "系统模型不可用"
-        case .modelResourceMissing: return "未找到 Qwen 模型资源"
-        case .taskCancelled: return "任务已取消"
-        case .nonIncrementalResponse: return "模型返回的文本无法追加"
-        case .repetitiveResponse: return "检测到模型连续重复生成，已停止，请重试"
-        case .invalidMessages: return "消息列表必须以用户消息结尾"
-        case .toolCallingUnavailable: return "当前模型或 tokenizer 未识别出工具调用格式"
-        }
-    }
-}
-
-
 @available(iOS 27.0, macOS 27.0, *)
 actor QwenService {
+    /// 进程内唯一的本地推理实例：模型只加载一次，请求共享同一份 KV 状态。
+    nonisolated static let shared = QwenService(
+        modelName: "qwen2_5_1_5b_instruct_4bit_weight_palettized_group8_static",
+        tools: [CurrentTimeTool(), PickQuestionsTool()]
+    )
+
     private let modelName: String
     private let tools: [any Tool]
     private var coreAIModel: CoreAILanguageModel?
     private var loadTask: Task<CoreAILanguageModel, Error>?
     private var generationTask: Task<Void, Never>?
 
-    init(
-        modelName: String = "Qwen2.5-1.5B-Instruct",
-        tools: [any Tool] = []
+    private init(
+        modelName: String,
+        tools: [any Tool]
     ) {
         self.modelName = modelName
         self.tools = tools
@@ -51,7 +35,8 @@ actor QwenService {
 
 @available(iOS 27.0, macOS 27.0, *)
 extension QwenService {
-    func streamDelta(request: StreamRequest, maximumResponseTokens: Int = 2048) -> AsyncThrowingStream<String, Error> {
+    func streamDelta(request: StreamRequest, maximumResponseTokens: Int = 2048,
+                     useTools: Bool = true) -> AsyncThrowingStream<String, Error> {
         // 共享引擎带有可变 KV 状态；新请求先取消并等待上一轮完全退出。
         let previousTask = generationTask
         previousTask?.cancel()
@@ -59,20 +44,20 @@ extension QwenService {
             let task = Task {
                 if let previousTask { await previousTask.value }
                 var emittedCharacters = 0
+                var responseText = QwenResponseText()
                 do {
                     try Task.checkCancellation()
                     guard let currentMessage = request.messages.last, currentMessage.role == .user else {
                         throw AIModelError.invalidMessages
                     }
 
-                    let session = try await makeSession(request: request)
+                    let session = try await makeSession(request: request, useTools: useTools)
 
                     try Task.checkCancellation()
                     let options = GenerationOptions(
                         temperature: 0.6,
                         maximumResponseTokens: maximumResponseTokens
                     )
-                    var responseText = QwenResponseText()
                     let responseStart = ContinuousClock.now
                     for try await snapshot in session.streamResponse(to: currentMessage.content, options: options) {
                         try Task.checkCancellation()
@@ -90,6 +75,11 @@ extension QwenService {
                         print("[Qwen] response cancelled: \(emittedCharacters) chars")
                         continuation.finish()
                     } else {
+                        if let repetition = responseText.detectedRepetition {
+                            print("[Qwen] repetitive suffix: unitScalars=\(repetition.unitScalarCount), "
+                                + "repetitions=\(repetition.repetitions), "
+                                + "repeatedScalars=\(repetition.repeatedScalarCount), emittedCharacters=\(emittedCharacters)")
+                        }
                         print("[Qwen] response failed: \(errorSummary(error))")
                         continuation.finish(throwing: error)
                     }
@@ -170,16 +160,24 @@ extension QwenService {
 
 @available(iOS 27.0, macOS 27.0, *)
 extension QwenService {
-    private func makeSession(request: StreamRequest) async throws -> LanguageModelSession {
+    private func makeSession(request: StreamRequest, useTools: Bool) async throws -> LanguageModelSession {
         try Task.checkCancellation()
-        let transcript = makeTranscript(request: request)
+        let availableTools: [any Tool] = useTools ? tools : []
+        let requiredTools = ToolRequirement.requiredTools(
+            for: request.messages.last?.content ?? "", tools: availableTools
+        )
+        // required 只保证调用工具；候选集还需限制到当前请求实际匹配的工具。
+        let activeTools = requiredTools.isEmpty ? availableTools : requiredTools
+        let transcript = makeTranscript(request: request, tools: activeTools)
         let localModel = try await loadCoreAIModel()
         let supportsTools = localModel.capabilities.contains(.toolCalling)
-        guard tools.isEmpty || supportsTools else { throw AIModelError.toolCallingUnavailable }
-        return makeToolSession(model: QwenLanguageModel(base: localModel), transcript: transcript, request: request)
+        guard activeTools.isEmpty || supportsTools else { throw AIModelError.toolCallingUnavailable }
+        return makeToolSession(model: QwenLanguageModel(base: localModel), transcript: transcript,
+                               request: request, tools: activeTools)
     }
 
-    private func makeToolSession<M: LanguageModel>(model: M, transcript: Transcript, request: StreamRequest) -> LanguageModelSession {
+    private func makeToolSession<M: LanguageModel>(model: M, transcript: Transcript,
+                                                  request: StreamRequest, tools: [any Tool]) -> LanguageModelSession {
         var instructions: [String] = []
         let history = transcript.filter { entry in
             if case .instructions(let value) = entry {
@@ -194,13 +192,16 @@ extension QwenService {
         let required = ToolRequirement.requiresTool(
             for: request.messages.last?.content ?? "", tools: tools
         )
-        print("[Qwen] request: messages=\(request.messages.count), toolMode=\(required ? "required→allowed" : "allowed")")
+        let mode = tools.isEmpty ? "disallowed"
+            : (required ? (tools.count == 1 ? "required→disallowed" : "required→allowed") : "allowed")
+        print("[Qwen] request: messages=\(request.messages.count), tools=\(tools.count), "
+            + "toolNames=\(tools.map { $0.name }), toolMode=\(mode)")
         return LanguageModelSession(profile: QwenToolProfile(
             model: model, tools: tools, instructions: instructions.joined(separator: "\n"), requiresTool: required
         ), history: history)
     }
 
-    private func makeTranscript(request: StreamRequest) -> Transcript {
+    private func makeTranscript(request: StreamRequest, tools: [any Tool]) -> Transcript {
         var entries: [Transcript.Entry] = []
         for message in request.messages.dropLast() {
             let segments: [Transcript.Segment] = [.text(.init(content: message.content))]
@@ -233,38 +234,6 @@ extension QwenService {
     }
 }
 
-/// 将累计快照转换为增量，不把回退或改写的文本重复追加到界面。
-nonisolated struct QwenResponseText {
-    private var emitted: [Unicode.Scalar] = []
-
-    mutating func append(snapshot: String) throws -> String? {
-        let current = Array(snapshot.unicodeScalars)
-        let common = zip(current, emitted).prefix { $0 == $1 }.count
-        if common == current.count { return nil } // 相同快照或旧快照。
-        guard common == emitted.count else { throw AIModelError.nonIncrementalResponse }
-        guard !Self.hasRepetitiveSuffix(current) else { throw AIModelError.repetitiveResponse }
-        let delta = String(String.UnicodeScalarView(current.dropFirst(emitted.count)))
-        emitted = current
-        return delta
-    }
-
-    // 连续八次重复同一短语时停止；纯标点、空白和数字不参与判定。
-    private static func hasRepetitiveSuffix(_ text: [Unicode.Scalar]) -> Bool {
-        let repetitions = 5
-        let maxLength = min(64, text.count / repetitions)
-        guard maxLength >= 1 else { return false }
-        for length in 1...maxLength {
-            let phrase = text.suffix(length)
-            guard phrase.contains(where: { CharacterSet.letters.contains($0) }) else { continue }
-            let start = text.count - length * repetitions
-            if (0..<(length * repetitions)).allSatisfy({
-                text[start + $0] == text[text.count - length + $0 % length]
-            }) { return true }
-        }
-        return false
-    }
-}
-
 // MARK: - 日志格式
 
 @available(iOS 27.0, macOS 27.0, *)
@@ -280,7 +249,14 @@ private extension QwenService {
         var descriptions: [String] = []
         for _ in 0..<4 {
             guard let native = current else { break }
-            descriptions.append("\(native.domain)(\(native.code)): \(native.localizedDescription), infoKeys=\(native.userInfo.keys.sorted())")
+            var description = "\(native.domain)(\(native.code)): \(native.localizedDescription), infoKeys=\(native.userInfo.keys.sorted())"
+            if let debugDescription = native.userInfo[NSDebugDescriptionErrorKey] as? String {
+                description += ", debug=\(debugDescription)"
+            }
+            if let codingPath = native.userInfo["NSCodingPath"] {
+                description += ", codingPath=\(codingPath)"
+            }
+            descriptions.append(description)
             current = native.userInfo[NSUnderlyingErrorKey] as? NSError
         }
         return descriptions.joined(separator: " → ")

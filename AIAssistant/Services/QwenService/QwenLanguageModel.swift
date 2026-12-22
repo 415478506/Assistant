@@ -53,15 +53,27 @@ struct QwenLanguageModel<Base: LanguageModel>: LanguageModel {
         }
 
         static func callSchema(tools: [Transcript.ToolDefinition]) throws -> GenerationSchema {
+            guard !tools.isEmpty else { throw AdapterError.noTools }
             let alternatives: [[String: Any]] = try tools.map { tool in
-                let parameters = try JSONSerialization.jsonObject(with: JSONEncoder().encode(tool.parameters))
-                return ["type": "object", "properties": [
+                guard var parameters = try JSONSerialization.jsonObject(
+                    with: JSONEncoder().encode(tool.parameters)) as? [String: Any] else {
+                    throw AdapterError.invalidParameters(tool.name)
+                }
+                // 各工具的 Arguments 可能同名；独立命名，避免 SDK 合并成同一参数类型。
+                parameters["title"] = "ToolArguments_\(tool.name)"
+                return ["title": "ToolCall_\(tool.name)", "type": "object", "properties": [
                     "name": ["type": "string", "enum": [tool.name]], "arguments": parameters
                 ], "required": ["name", "arguments"], "additionalProperties": false]
             }
-            let schema: [String: Any] = alternatives.count == 1 ? alternatives[0] : ["anyOf": alternatives]
+            // Foundation Models 要求 anyOf Schema 具有 title；缺少时会抛出解码错误 4864。
+            let schema: [String: Any] = alternatives.count == 1
+                ? alternatives[0]
+                : ["title": "ToolCall", "anyOf": alternatives]
             return try JSONDecoder().decode(GenerationSchema.self, from: JSONSerialization.data(withJSONObject: schema))
         }
-        enum AdapterError: Error { case noTools }
+        enum AdapterError: Error {
+            case noTools
+            case invalidParameters(String)
+        }
     }
 }

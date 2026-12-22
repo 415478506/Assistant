@@ -1,4 +1,8 @@
 Dependencies/
 DerivedData/
 AIAssistant/Services/Qwen/
+AIAssistantTests/
 Tests/
+.build/
+.trae/
+.swiftpm/

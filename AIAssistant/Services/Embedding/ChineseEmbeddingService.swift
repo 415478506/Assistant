@@ -5,7 +5,13 @@ nonisolated struct EmbeddingPreview: Sendable {
     let modelIdentifier: String
     let revision: Int
     let vector: [Double]
-    var text: String? = nil
+}
+
+/// 只描述模型身份，不包含向量，用于判断已有索引是否还能复用。
+nonisolated struct EmbeddingSignature: Sendable, Equatable {
+    let modelIdentifier: String
+    let revision: Int
+    let dimension: Int
 }
 
 nonisolated enum EmbeddingError: LocalizedError {
@@ -36,11 +42,6 @@ actor ChineseEmbeddingService {
         return model
     }
 
-    /// 只检查，不自动下载。
-    func hasAssets() throws -> Bool {
-        try getModel().hasAvailableAssets
-    }
-
     /// 由页面按钮显式触发。资源已在本机时不会重复请求下载。
     func prepare() async throws {
         let model = try getModel()
@@ -62,11 +63,31 @@ actor ChineseEmbeddingService {
         model.unload()
     }
 
+    /// 只读取模型元信息，不加载模型资源。
+    func signature() throws -> EmbeddingSignature {
+        let model = try getModel()
+        return EmbeddingSignature(modelIdentifier: model.modelIdentifier,
+                                  revision: model.revision, dimension: model.dimension)
+    }
+
     func embed(_ text: String) throws -> EmbeddingPreview {
         let model = try getModel()
         guard model.hasAvailableAssets else { throw EmbeddingError.assetsUnavailable }
         try model.load()
         defer { model.unload() }
+        return try preview(for: text, model: model)
+    }
+
+    /// 批量向量化：模型只加载一次，供离线召回评估使用。
+    func embedAll(_ texts: [String]) throws -> [EmbeddingPreview] {
+        let model = try getModel()
+        guard model.hasAvailableAssets else { throw EmbeddingError.assetsUnavailable }
+        try model.load()
+        defer { model.unload() }
+        return try texts.map { try preview(for: $0, model: model) }
+    }
+
+    private func preview(for text: String, model: NLContextualEmbedding) throws -> EmbeddingPreview {
         var sum = [Double](repeating: 0, count: model.dimension)
         var count = 0
         // 使用较小的子窗口；达到 token 上限时递归拆分，避免长片段末尾被静默截断。
@@ -76,45 +97,7 @@ actor ChineseEmbeddingService {
         }
         guard count > 0 else { throw EmbeddingError.emptyVector }
         let vector = try EmbeddingMath.normalized(sum.map { $0 / Double(count) })
-        return EmbeddingPreview(modelIdentifier: model.modelIdentifier, revision: model.revision, vector: vector, text: text)
-    }
-
-    func isCompatible(_ index: DocumentVectorIndex) throws -> Bool {
-        let model = try getModel()
-        return index.modelIdentifier == model.modelIdentifier && index.revision == model.revision
-            && index.dimension == model.dimension && index.algorithm == DocumentVectorIndex.currentAlgorithm
-    }
-
-    func search(_ query: String, index: DocumentVectorIndex, document: ImportedDocument) throws -> [DocumentSearchHit] {
-        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !query.isEmpty, query.count <= 2000 else { throw DocumentSearchError.invalidQuery }
-        try Task.checkCancellation()
-        try index.validate(for: document)
-        guard try isCompatible(index) else { throw VectorIndexError.incompatible }
-        let preview = try embed(query)
-        return try DocumentRetriever.rank(query: preview, index: index, document: document)
-    }
-
-    func buildIndex(for document: ImportedDocument, progress: @Sendable (Int) async -> Void) async throws -> DocumentVectorIndex {
-        var entries: [DocumentVectorIndex.Entry] = []
-        var first: EmbeddingPreview?
-        for chunk in document.chunks {
-            try Task.checkCancellation()
-            let preview = try embed(chunk.text)
-            if let first {
-                guard preview.modelIdentifier == first.modelIdentifier, preview.revision == first.revision,
-                      preview.vector.count == first.vector.count else { throw VectorIndexError.incompatible }
-            } else { first = preview }
-            entries.append(.init(chunkID: chunk.id, text: chunk.text, vector: preview.vector))
-            await progress(entries.count)
-        }
-        try Task.checkCancellation()
-        guard let first else { throw EmbeddingError.emptyVector }
-        let index = DocumentVectorIndex(version: 1, documentID: document.id,
-            modelIdentifier: first.modelIdentifier, revision: first.revision,
-            algorithm: DocumentVectorIndex.currentAlgorithm, dimension: first.vector.count, entries: entries)
-        try index.validate(for: document)
-        return index
+        return EmbeddingPreview(modelIdentifier: model.modelIdentifier, revision: model.revision, vector: vector)
     }
 
     private func accumulate(_ text: String, model: NLContextualEmbedding, sum: inout [Double], count: inout Int) throws {

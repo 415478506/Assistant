@@ -1,5 +1,5 @@
 {
-  "originHash" : "37d90e181d5a7056c2596c95196a45a76605a2b59cb6c196f0be678554341862",
+  "originHash" : "6cfd46cad1bbb3b69b75a27bd2567298602dc4361b15b631d44fb829a48e3f4a",
   "pins" : [
     {
       "identity" : "eventsource",
@@ -17,6 +17,15 @@
       "state" : {
         "revision" : "2849f5323265386e200484b0d0f896e73c3411b9",
         "version" : "6.0.1"
+      }
+    },
+    {
+      "identity" : "objectbox-swift-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/objectbox/objectbox-swift-spm",
+      "state" : {
+        "revision" : "eb4238dad6e07ca4f7d99e47ff2936fb837c0c39",
+        "version" : "5.3.0"
       }
     },
     {

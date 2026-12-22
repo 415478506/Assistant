@@ -6,27 +6,23 @@ import Foundation
 class AssistantVM: ObservableObject {
     @Published var messages: [ChatMessage] = []
     @Published var isLoading = false
-    @Published var isPreparingModel = false
 
     private let serverManager = ServerManager()
     private var streamTask: Task<Void, Never>?
     private var activeMessageID: UUID?
 
-    func prepareModel() async {
-        guard !isPreparingModel else { return }
-        isPreparingModel = true
-        defer { isPreparingModel = false }
-        await serverManager.prewarm()
-    }
-
     func send(text: String) {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isLoading else { return }
+        print("[User] ----- begin: chars=\(text.count) -----")
+        print(text)
+        print("[User] ----- end -----")
 
         let requestHistory = ConversationHistory.completedMessages(from: messages)
         let messagesForRequest = [ChatCompletionMessage(role: .system, content: ServerManager.systemPrompt)]
             + requestHistory + [ChatCompletionMessage(role: .user, content: text)]
         let request = StreamRequest(messages: messagesForRequest)
+        print("[Chat] history=\(requestHistory.count)")
 
         messages.append(ChatMessage(role: .user, content: text))
         let reply = ChatMessage(role: .assistant, content: "", status: .streaming)

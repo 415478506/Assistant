@@ -17,6 +17,15 @@
     }, {
       "kind": "local",
       "path": "Dependencies/coreai-models-main",
+    }, {
+      "kind": "local",
+      "path": "Dependencies/GRDB.swift-master",
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/objectbox/objectbox-swift-spm",
+      "version": {
+        "up-to-next-major-version": "5.3.0",
+      },
     },
   ],
   "files": [
@@ -34,11 +43,14 @@
           ],
         },
       ],
-    }, {
+    },
+    { "kind": "folder", "path": "AIAssistantTests", "target-membership": [ "AIAssistantTests" ] },
+    {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/AIAssistant.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/AIAssistantTests.xctest", "id": "679EC66230DA7B0300C0B2FC", "type": "wrapper.cfbundle", "index": false },
       ],
     },
   ],
@@ -58,7 +70,14 @@
           "product-name": "CoreAILM",
           "build-phase": { "build-phase": "frameworks" },
         }, {
+          "product-name": "GRDB",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "MarkdownUI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "objectbox-swift-spm",
+          "product-name": "ObjectBox.xcframework",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],
@@ -101,6 +120,39 @@
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1,2,7",
+      },
+    }, {
+      "name": "AIAssistantTests",
+      "id": "679EC66130DA7B0300C0B2FC",
+      "product": "Products/AIAssistantTests.xctest",
+      "product-type": "bundle.unit-test",
+      "test-host-target": "AIAssistant",
+      "dependencies": [
+        "AIAssistant",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "BUNDLE_LOADER": "$(TEST_HOST)",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": "JDZT77WX8V",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "tt.AIAssistantTests",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SDKROOT": "iphoneos",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "NO",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "NO",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/AIAssistant.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AIAssistant",
+        "VALIDATE_PRODUCT[config=Release]": "YES",
       },
     },
   ],
@@ -175,5 +227,5 @@
     "XROS_DEPLOYMENT_TARGET": "27.3",
   },
   "last-upgrade": "27.0",
-  "last-swift-update": "27.0",
+  "last-swift-update": "27.3",
 }

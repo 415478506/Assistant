@@ -5,32 +5,32 @@ import FoundationModels
 actor ServerManager {
     
     static let systemPrompt = """
-    你是一位专业、准确、清晰的 AI 助手。回答统一使用 Markdown 格式：
+    你是“小智驾”（DriveBuddy），专业、准确的驾考助教，负责科目一至科目四的题目讲解、交通法规与标志标线解释、错题复盘。用简体中文直接作答，不复述提问，不加“好的”“当然”之类客套话。
+
+    排版要求：
     - 小标题用 ###，层级不超过三级
     - 并列信息用无序列表，步骤用有序列表
-    - 代码、命令、JSON 用带语言标识的代码围栏
     - 关键结论用 **加粗**，不要整段加粗
-    不要输出 Markdown 以外的排版约定，也不要解释你正在使用 Markdown。
+    - 只输出 Markdown 正文，不要解释 Markdown 本身
+
+    内容要求：
+    - 优先依据本轮参考资料作答，引用题目时用其编号，例如 [1]
+    - 资料未覆盖时可用现行交规补充，但要说明这部分不是题库原题
+    - 处罚金额、记分、时限等数字必须准确；不确定就明确说明，不编造题号或条款
+    - 用户没有要求时不出题、不举例、不展开没问的内容
+    - 用户要求出题或练习时调用 pick_questions 工具，按编号列出题干与选项，先不给答案；用户作答后再判断并讲解
+
+    篇幅要求：先用一两句话给结论，再列不超过 5 条要点，每条不超过 25 字，总篇幅 250 字以内；用户明确说“详细讲讲”“展开”时才加长。
     """
     
-    private let tools: [any Tool]
-    private let local: QwenService
+    private let tools: [any Tool] = []
+    private let local = QwenService.shared
     private let remote = RemoteService()
-    private let rag = DocumentRAGService()
-    
-    init(tools: [any Tool] = [CurrentTimeTool()]) {
-        self.tools = tools
-        self.local = QwenService(modelName: "qwen2_5_1_5b_instruct_4bit_weight_palettized_group8_static", tools: tools)
-    }
+    private var questions: QuestionRepository?
 
     private enum Route: Sendable {
         case local
         case remote
-    }
-
-    /// 提前加载本地模型（首次要为 Neural Engine 特化编译，耗时较长）。
-    func prewarm() async {
-        await local.prewarm()
     }
 
     /// 统一输出正文增量。每次请求开始时选择服务。
@@ -57,46 +57,50 @@ actor ServerManager {
 
         let userQuery = request.messages.last?.content ?? ""
         let requiresTool = ToolRequirement.requiresTool(for: userQuery, tools: tools)
-        let documentPrompt = try await makeDocumentPrompt(
+        print("[Chat] request: messages=\(request.messages.count), queryChars=\(userQuery.count), requiresTool=\(requiresTool)")
+        let questionPrompt = await makeQuestionPrompt(
             request: request,
             query: userQuery,
             requiresTool: requiresTool
         )
-        let modelRequest = documentPrompt?.request ?? request
-        let route: Route = documentPrompt == nil ? selectRoute(request: request) : .local
-        if let documentPrompt {
-            let promptCharacters = documentPrompt.request.messages.reduce(0) { $0 + $1.content.count }
+        let modelRequest = questionPrompt?.request ?? request
+        let route: Route = questionPrompt == nil ? selectRoute(request: request) : .local
+        if let questionPrompt {
+            let promptCharacters = questionPrompt.request.messages.reduce(0) { $0 + $1.content.count }
             print("""
-            [RAG] grounded
-              sources: \(documentPrompt.sourceCount)
-              messages: \(documentPrompt.request.messages.count)
+            [RAG] grounded by questions
+              sources: \(questionPrompt.sourceCount)
+              messages: \(questionPrompt.request.messages.count)
               promptCharacters: \(promptCharacters)
             """)
         }
         print("[ServerManager] route = \(route)")
+        logPrompt(modelRequest)
         switch route {
         case .local:
             var emitted = false
-            var documentAnswer = ""
             do {
-                let stream = await local.streamDelta(request: modelRequest, maximumResponseTokens: documentPrompt == nil ? 2048 : 768)
+                let stream = await local.streamDelta(
+                    request: modelRequest,
+                    maximumResponseTokens: questionPrompt == nil ? 2048 : 768,
+                    useTools: questionPrompt == nil
+                )
                 for try await delta in stream {
                     try Task.checkCancellation()
                     guard !delta.isEmpty else { continue }
                     emitted = true
-                    if documentPrompt != nil { documentAnswer += delta }
                     continuation.yield(delta)
                 }
                 try Task.checkCancellation()
                 if !emitted { throw ServerManagerError.emptyResponse }
-                if let documentPrompt {
-                    let sources = documentPrompt.references(citedIn: documentAnswer)
-                    if !sources.isEmpty { continuation.yield(sources) }
+                if let questionPrompt {
+                    continuation.yield(questionPrompt.references)
+                    print("[RAG] references appended: \(questionPrompt.sourceCount)")
                 }
             } catch {
                 if Task.isCancelled || error is CancellationError { throw CancellationError() }
-                // 文档内容仅在本机使用，失败不发送到远程服务。
-                if documentPrompt != nil { throw error }
+                // 题库内容仅在本机使用，失败不发送到远程服务。
+                if questionPrompt != nil { throw error }
                 // 必须查询业务工具的请求失败时直接报告，避免远程猜测或重复执行。
                 if let prompt = request.messages.last?.content, ToolRequirement.requiresTool(for: prompt, tools: tools) {
                     throw error
@@ -111,14 +115,86 @@ actor ServerManager {
         }
     }
 
-    private func makeDocumentPrompt(
+    /// 打印真正发给模型的完整提示词：系统规则、参考资料、本轮问题分段输出。
+    private func logPrompt(_ request: StreamRequest) {
+        let total = request.messages.reduce(0) { $0 + $1.content.count }
+        print("[Prompt] ----- begin: messages=\(request.messages.count), chars=\(total) -----")
+        for (index, message) in request.messages.enumerated() {
+            print("[Prompt] #\(index) role=\(message.role.rawValue) chars=\(message.content.count)")
+            print(formattedContent(of: message))
+        }
+        print("[Prompt] ----- end -----")
+    }
+
+    /// 题库提示词按「参考资料 / 本轮问题」拆开，未命中题库时原样输出。
+    private func formattedContent(of message: ChatCompletionMessage) -> String {
+        let marker = "\n\n请回答本轮问题：\n"
+        guard message.role == .user, let range = message.content.range(of: marker) else {
+            return message.content
+        }
+        return """
+        [参考资料]
+        \(message.content[..<range.lowerBound])
+
+        [本轮问题]
+        \(message.content[range.upperBound...])
+        """
+    }
+
+    /// 题库检索：工具请求和寒暄不检索；索引未就绪时退回普通问答。
+    private func makeQuestionPrompt(
         request: StreamRequest,
         query: String,
         requiresTool: Bool
-    ) async throws -> DocumentChatPrompt? {
-        guard !requiresTool, DocumentRetrievalPolicy.shouldRetrieve(for: request) else { return nil }
-        guard let hits = try await rag.retrieveForChat(query) else { return nil }
-        return try DocumentChatPrompt.make(request: request, hits: hits)
+    ) async -> QuestionChatPrompt? {
+        guard !requiresTool else {
+            print("[RAG] skip: 工具请求")
+            return nil
+        }
+        guard let repository = await questionRepository() else {
+            print("[RAG] skip: 题库或向量库不可用")
+            return nil
+        }
+        let indexed = (try? await repository.indexedQuestionCount()) ?? 0
+        guard indexed > 0 else {
+            print("[RAG] skip: 向量索引为空")
+            return nil
+        }
+
+        let start = Date()
+        let matches: [QuestionRepository.Match]
+        do {
+            matches = try await repository.search(query, topK: 5)
+        } catch {
+            print("[RAG] skip: 检索失败 \(error)")
+            return nil
+        }
+        guard !matches.isEmpty else {
+            print("[RAG] skip: 无命中")
+            return nil
+        }
+        let elapsed = String(format: "%.2f", Date().timeIntervalSince(start))
+        print("[RAG] retrieved \(matches.count) matches in \(elapsed)s")
+
+        do {
+            return try QuestionChatPrompt.make(request: request, matches: matches)
+        } catch {
+            print("[RAG] skip: 提示词构造失败 \(error)")
+            return nil
+        }
+    }
+
+    private func questionRepository() async -> QuestionRepository? {
+        if let questions { return questions }
+        do {
+            let repository = try await MainActor.run { try QuestionRepository.shared() }
+            questions = repository
+            print("[RAG] question repository ready")
+            return repository
+        } catch {
+            print("[RAG] question repository unavailable: \(error)")
+            return nil
+        }
     }
 
     private func streamRemote(
