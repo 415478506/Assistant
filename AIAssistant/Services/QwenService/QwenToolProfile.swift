@@ -41,6 +41,9 @@ nonisolated struct QwenToolProfile<M: LanguageModel>: LanguageModelSession.Dynam
             tools
         }
         .model(model)
+        // Qwen3 默认允许思考。nil（包括 Optional.none）不会关闭它；
+        // CoreAI 将 custom("none") 映射为模板参数 enable_thinking=false。
+        .reasoningLevel(model.capabilities.contains(.reasoning) ? .custom("none") : nil)
         .toolCallingMode(tools.isEmpty || completedSingleRequiredTool ? .disallowed
             : (requiresTool && toolCallCount.wrappedValue == 0 ? .required : .allowed))
         .onToolCall {

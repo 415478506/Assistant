@@ -6,15 +6,16 @@ actor ServerManager {
     
     static let systemPrompt = """
     你是“小智驾”（DriveBuddy），专业、准确的驾考助教，负责科目一至科目四的题目讲解、交通法规与标志标线解释、错题复盘。用简体中文直接作答，不复述提问，不加“好的”“当然”之类客套话。
+    用户只是打招呼、致谢或告别时，用一句自然的话回应，不展开驾考知识、不加标题和引用。
 
     排版要求：
-    - 小标题用 ###，层级不超过三级
+    - 需要分段时小标题用 ###，层级不超过三级
     - 并列信息用无序列表，步骤用有序列表
     - 关键结论用 **加粗**，不要整段加粗
     - 只输出 Markdown 正文，不要解释 Markdown 本身
 
     内容要求：
-    - 优先依据本轮参考资料作答，引用题目时用其编号，例如 [1]
+    - 优先依据本轮参考资料作答，只能引用资料中实际存在的编号；没有参考资料时不写引用编号或参考题目列表
     - 资料未覆盖时可用现行交规补充，但要说明这部分不是题库原题
     - 处罚金额、记分、时限等数字必须准确；不确定就明确说明，不编造题号或条款
     - 用户没有要求时不出题、不举例、不展开没问的内容
@@ -33,8 +34,8 @@ actor ServerManager {
         case remote
     }
 
-    /// 统一输出正文增量。每次请求开始时选择服务。
-    func streamChat(request: StreamRequest) -> AsyncThrowingStream<String, Error> {
+    /// 正文与本轮引用分别输出，UI 不需要从模型生成的文字猜测题目 ID。
+    func streamChat(request: StreamRequest) -> AsyncThrowingStream<ChatStreamEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
@@ -50,12 +51,13 @@ actor ServerManager {
 
     private func produce(
         request: StreamRequest,
-        continuation: AsyncThrowingStream<String, Error>.Continuation
+        continuation: AsyncThrowingStream<ChatStreamEvent, Error>.Continuation
     ) async throws {
         try Task.checkCancellation()
         guard request.messages.last?.role == .user else { throw AIModelError.invalidMessages }
 
         let userQuery = request.messages.last?.content ?? ""
+        let isSmallTalk = ChatRequestPolicy.isSmallTalk(userQuery)
         let requiresTool = ToolRequirement.requiresTool(for: userQuery, tools: tools)
         print("[Chat] request: messages=\(request.messages.count), queryChars=\(userQuery.count), requiresTool=\(requiresTool)")
         let questionPrompt = await makeQuestionPrompt(
@@ -63,9 +65,10 @@ actor ServerManager {
             query: userQuery,
             requiresTool: requiresTool
         )
-        let modelRequest = questionPrompt?.request ?? request
-        let route: Route = questionPrompt == nil ? selectRoute(request: request) : .local
+        let modelRequest = questionPrompt?.request ?? ChatRequestPolicy.modelRequest(for: request)
+        let route: Route = questionPrompt == nil ? selectRoute(request: modelRequest) : .local
         if let questionPrompt {
+            continuation.yield(.citations(questionPrompt.citations))
             let promptCharacters = questionPrompt.request.messages.reduce(0) { $0 + $1.content.count }
             print("""
             [RAG] grounded by questions
@@ -82,19 +85,19 @@ actor ServerManager {
             do {
                 let stream = await local.streamDelta(
                     request: modelRequest,
-                    maximumResponseTokens: questionPrompt == nil ? 2048 : 768,
-                    useTools: questionPrompt == nil
+                    maximumResponseTokens: isSmallTalk ? 128 : (questionPrompt == nil ? 2048 : 768),
+                    useTools: questionPrompt == nil && !isSmallTalk
                 )
                 for try await delta in stream {
                     try Task.checkCancellation()
                     guard !delta.isEmpty else { continue }
                     emitted = true
-                    continuation.yield(delta)
+                    continuation.yield(.text(delta))
                 }
                 try Task.checkCancellation()
                 if !emitted { throw ServerManagerError.emptyResponse }
                 if let questionPrompt {
-                    continuation.yield(questionPrompt.references)
+                    continuation.yield(.text(questionPrompt.references))
                     print("[RAG] references appended: \(questionPrompt.sourceCount)")
                 }
             } catch {
@@ -108,10 +111,10 @@ actor ServerManager {
                 // 已输出正文时不自动改用远程，避免重复或拼接两份答案。
                 guard !emitted else { throw error }
                 print("[ServerManager] 本地生成失败，转用远程服务：\(error)")
-                try await streamRemote(request: request, continuation: continuation)
+                try await streamRemote(request: modelRequest, continuation: continuation)
             }
         case .remote:
-            try await streamRemote(request: request, continuation: continuation)
+            try await streamRemote(request: modelRequest, continuation: continuation)
         }
     }
 
@@ -147,6 +150,10 @@ actor ServerManager {
         query: String,
         requiresTool: Bool
     ) async -> QuestionChatPrompt? {
+        guard ChatRequestPolicy.shouldRetrieve(for: query) else {
+            print("[RAG] skip: 寒暄或空输入")
+            return nil
+        }
         guard !requiresTool else {
             print("[RAG] skip: 工具请求")
             return nil
@@ -199,7 +206,7 @@ actor ServerManager {
 
     private func streamRemote(
         request: StreamRequest,
-        continuation: AsyncThrowingStream<String, Error>.Continuation
+        continuation: AsyncThrowingStream<ChatStreamEvent, Error>.Continuation
     ) async throws {
         try Task.checkCancellation()
         let stream = await remote.streamChat(request: request)
@@ -209,7 +216,7 @@ actor ServerManager {
             let response = await remote.parseDeltaContent(from: payload)
             guard let delta = response?.choices.first?.delta.content, !delta.isEmpty else { continue }
             emitted = true
-            continuation.yield(delta)
+            continuation.yield(.text(delta))
         }
         try Task.checkCancellation()
         if !emitted { throw ServerManagerError.emptyResponse }

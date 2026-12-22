@@ -40,7 +40,10 @@ struct QwenLanguageModel<Base: LanguageModel>: LanguageModel {
             let selection = try await selector.respond(
                 to: "根据最后一个用户问题，从以下工具选择一个，依据工具说明生成符合 schema 的参数。\n" + toolDescriptions,
                 schema: schema,
-                options: GenerationOptions(temperature: 0, maximumResponseTokens: 512, toolCallingMode: .disallowed)
+                options: GenerationOptions(temperature: 0, maximumResponseTokens: 512, toolCallingMode: .disallowed),
+                // 工具参数选择也沿用外层的思考模式，避免 Qwen3 在 JSON 前生成思考内容。
+                contextOptions: ContextOptions(includeSchemaInPrompt: true,
+                    reasoningLevel: request.contextOptions.reasoningLevel)
             )
             try Task.checkCancellation()
             let name = try selection.content.value(String.self, forProperty: "name")

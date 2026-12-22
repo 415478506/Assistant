@@ -26,20 +26,29 @@ nonisolated struct ChatMessage: Identifiable, Sendable {
     var status: ChatMessageStatus
     var errorType: String?
     var errorReason: String?
+    var citations: [QuestionCitation]
 
     init(
         role: MessageRole,
         content: String,
         status: ChatMessageStatus = .completed,
         errorType: String? = nil,
-        errorReason: String? = nil
+        errorReason: String? = nil,
+        citations: [QuestionCitation] = []
     ) {
         self.role = role
         self.content = content
         self.status = status
         self.errorType = errorType
         self.errorReason = errorReason
+        self.citations = citations
     }
+}
+
+/// 引用元数据独立于正文传递，每轮回复保留自己的编号与原题。
+nonisolated enum ChatStreamEvent: Sendable {
+    case text(String)
+    case citations([QuestionCitation])
 }
 
 nonisolated struct StreamRequest: Encodable, Sendable {

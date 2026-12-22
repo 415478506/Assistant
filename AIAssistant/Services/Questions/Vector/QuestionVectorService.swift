@@ -18,7 +18,8 @@ actor QuestionVectorService {
     /// 打开 App 包内题库和默认 ObjectBox 目录。
     @MainActor
     static func live() throws -> QuestionVectorService {
-        QuestionVectorService(database: try QuestionDatabase.bundled(), store: try QuestionVectorStore())
+        QuestionVectorService(database: try QuestionDatabase.bundled(),
+                              store: try QuestionVectorStore())
     }
 
     struct SyncResult: Sendable {
@@ -143,8 +144,14 @@ actor QuestionVectorService {
                 kind: Question.Kind? = nil,
                 topK: Int = 8,
                 maxDistance: Double = 0.3) async throws -> [Match] {
-        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        // 领域口语归一：用户口语（右拐/刹车/鸣笛）映射为题库规范表述。
+        // 只在查询侧做，题库文本与向量索引保持不变。
+        let query = QueryNormalizer.normalize(trimmed)
         guard !query.isEmpty, topK > 0 else { return [] }
+        if query != trimmed {
+            print("[Recall] normalized: \(trimmed) -> \(query)")
+        }
         print("[Recall] ----- begin: chars=\(query.count), topK=\(topK), "
             + "subject=\(subject.map { String($0.rawValue) } ?? "-"), "
             + "section=\(section.map(String.init) ?? "-"), "
@@ -163,16 +170,17 @@ actor QuestionVectorService {
             throw QuestionVectorError.indexOutOfDate
         }
 
-        // 一道题现在有多个片段向量，候选里会有同一题的多个命中；
-        // 先多取一些，再在 RecallFilter 里按题干去重，避免不足 topK。
+        // 一道题有多个片段向量；证据词重排前必须把足够多的候选取进来，
+        // 否则排序靠后的正确题根本不在窗口里。经验值：正确题常落在第 60~100 名，
+        // 乘以每题约 3 个片段，需要 300~500 个片段窗口。
         let hasFilters = subject != nil || section != nil || kind != nil
-        let candidateCount = hasFilters ? topK * 16 : topK * 8
+        let candidateCount = hasFilters ? topK * 128 : topK * 64
         let hits = try store.nearest(
             to: preview.vector.map(Float.init), limit: candidateCount,
             subjectID: subject?.rawValue, section: section, type: kind?.rawValue)
         print("[Recall] candidates=\(hits.count), requested=\(candidateCount)")
 
-        // 一道题有多个片段向量；命中已按距离升序，同一题只保留最近的片段。
+        // 一道题有多个片段向量；命中已按距离升序，同一题只保留最近的片段（按题聚合）。
         var seenQuestionIDs = Set<Int64>()
         let uniqueHits = hits.filter { seenQuestionIDs.insert($0.questionID).inserted }
         let questions = try database.questions(ids: uniqueHits.map(\.questionID))
@@ -181,9 +189,24 @@ actor QuestionVectorService {
             byID[hit.questionID].map { Match(question: $0, distance: hit.distance) }
         }
 
+        // 证据词重排：题干片段的通用词相似度高但语义可能相反，
+        // 依据词常藏在解析/知识点里。按查询词命中给距离折扣后再排序；
+        // 阈值过滤仍用原始距离，避免把不相关题拉进结果。
+        let reranked = RecallRanking.rerank(
+            matches, query: query,
+            distance: { $0.distance },
+            text: { Self.searchableText($0.question) })
+        let ordered = reranked.map(\.element)
+        for item in reranked.prefix(candidateCount) where item.evidenceBonus > 0 {
+            print("[Recall] evidence id=\(item.element.question.id) "
+                + "distance=\(String(format: "%.4f", item.distance)) "
+                + "bonus=\(String(format: "%.4f", item.evidenceBonus)) "
+                + "adjusted=\(String(format: "%.4f", item.adjustedDistance))")
+        }
+
         // 距离过远的命中与题库无关；同一题干只保留最靠前的一条，避免省市级重复题占满上下文。
         let filtered = RecallFilter.apply(
-            to: matches,
+            to: ordered,
             maxDistance: maxDistance,
             distance: { $0.distance },
             key: { match in
@@ -215,6 +238,14 @@ actor QuestionVectorService {
             }
             offset += questions.count
         }
+    }
+
+    /// 证据词匹配用的全文文本；与测试里的 `RecallBank.searchableText` 保持一致。
+    private static func searchableText(_ question: Question) -> String {
+        [question.ask, question.explanation, question.knowledge,
+         question.optionA, question.optionB, question.optionC, question.optionD]
+            .compactMap { $0 }
+            .joined(separator: " ")
     }
 
     private func validate(_ preview: EmbeddingPreview) throws {

@@ -4,6 +4,7 @@ import MarkdownUI
 struct AssistantView: View {
     @ObservedObject var vm: AssistantVM
     @State private var inputText = ""
+    @State private var selectedQuestion: Question?
     @FocusState private var isInputFocused: Bool
     private let bottomAnchor = "chat-bottom"
 
@@ -31,6 +32,11 @@ struct AssistantView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(background.ignoresSafeArea())
         .preferredColorScheme(.dark)
+        .sheet(item: $selectedQuestion) { question in
+            QuestionCardView(question: question)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+        }
     }
 
     private var greeting: some View {
@@ -212,12 +218,10 @@ struct AssistantView: View {
         guard !text.isEmpty else { return }
         vm.send(text: text)
 
-        let wasFocused = isInputFocused
         isInputFocused = false
         inputText = ""
         Task { @MainActor in
             if !inputText.isEmpty { inputText = "" }
-            if wasFocused { isInputFocused = true }
         }
     }
 
@@ -228,11 +232,21 @@ struct AssistantView: View {
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                Markdown(message.content)
+                Markdown(QuestionCitationMarkdown.render(message.content, citations: message.citations))
                     .font(.body)
                     .markdownTheme(compactMarkdownTheme)
                     .markdownCodeSyntaxHighlighter(ChatCodeSyntaxHighlighter())
                     .background(Color.clear)
+                    .environment(\.openURL, OpenURLAction { url in
+                        guard url.scheme == "drivebuddy" else { return .systemAction }
+                        guard let id = QuestionCitation.questionID(from: url),
+                              let citation = message.citations.first(where: { $0.question.id == id }) else {
+                            return .discarded
+                        }
+                        isInputFocused = false
+                        selectedQuestion = citation.question
+                        return .handled
+                    })
             }
         }
     }
@@ -243,6 +257,11 @@ struct AssistantView: View {
             .text {
                 ForegroundColor(.primary)
                 BackgroundColor(.clear)
+            }
+            .link {
+                ForegroundColor(Color(red: 0.48, green: 0.75, blue: 1.0))
+                BackgroundColor(accent.opacity(0.18))
+                FontWeight(.semibold)
             }
             // ✅ 行内代码 + 代码块内部文字，恢复背景
             .codeBlock { configuration in

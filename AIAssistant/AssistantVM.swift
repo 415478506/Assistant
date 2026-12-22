@@ -38,9 +38,14 @@ class AssistantVM: ObservableObject {
             var lastPublish = ContinuousClock.now
             var published = false
             do {
-                for try await delta in stream {
+                for try await event in stream {
                     try Task.checkCancellation()
                     guard activeMessageID == id else { throw CancellationError() }
+                    if case let .citations(citations) = event {
+                        updateMessage(id: id) { $0.citations = citations }
+                        continue
+                    }
+                    guard case let .text(delta) = event else { continue }
                     pending += delta
                     let now = ContinuousClock.now
                     if !published || lastPublish.duration(to: now) >= .milliseconds(30) {

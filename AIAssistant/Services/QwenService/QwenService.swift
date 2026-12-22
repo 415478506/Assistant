@@ -12,7 +12,7 @@ import FoundationModels
 actor QwenService {
     /// 进程内唯一的本地推理实例：模型只加载一次，请求共享同一份 KV 状态。
     nonisolated static let shared = QwenService(
-        modelName: "qwen2_5_1_5b_instruct_4bit_weight_palettized_group8_static",
+        modelName: "qwen3_0_6b_mixed_4bit_8bit_static",
         tools: [CurrentTimeTool(), PickQuestionsTool()]
     )
 
@@ -117,7 +117,7 @@ extension QwenService {
         }
         let task = Task {
             let start = ContinuousClock.now
-            let stage = "模型初始化（tokenizer、引擎及 warmup）"
+            let os = ProcessInfo.processInfo.operatingSystemVersionString
             do {
                 print("[Qwen] loading model: \(modelURL.lastPathComponent)")
                 try Task.checkCancellation()
@@ -128,7 +128,8 @@ extension QwenService {
                 print("[Qwen] model ready: \(elapsedSeconds(since: start))s, tools=\(tools.map { $0.name })")
                 return model
             } catch {
-                print("[Qwen] model load failed: stage=\(stage), elapsed=\(elapsedSeconds(since: start))s, OS=\(ProcessInfo.processInfo.operatingSystemVersionString), error=\(errorSummary(error))")
+                print("[Qwen] model load failed: elapsed=\(elapsedSeconds(since: start))s, "
+                    + "OS=\(os), error=\(errorSummary(error))")
                 throw error
             }
         }

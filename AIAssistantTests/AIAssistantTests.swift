@@ -15,6 +15,8 @@ struct AIAssistantTests {
     private static let diagnosticMaxDistance = 0.45
     /// 与 `QuestionVectorService.search` / `QuestionRepository` 的默认 topK 对齐。
     private static let topK = 8
+    /// 与生产的 HNSW 候选窗口一致（无过滤条件时 topK * 64 个片段命中）。
+    private static let candidateCount = topK * 64
 
     // MARK: - 规则测试（不需要嵌入模型）
 
@@ -25,6 +27,22 @@ struct AIAssistantTests {
         #expect(outcome.elements.map(\.id) == [0, 1])
         #expect(outcome.droppedByDistance == 2)
         #expect(outcome.droppedByDuplicate == 0)
+    }
+
+    @Test("领域口语归一为题库术语")
+    func normalizeColloquialQuery() {
+        #expect(QueryNormalizer.normalize("我想右拐") == "我想右转")
+        #expect(QueryNormalizer.normalize("一脚急刹车") == "一脚急制动")
+        #expect(QueryNormalizer.normalize("踩刹车") == "制动")
+        #expect(QueryNormalizer.normalize("鸣笛让他让开") == "鸣喇叭让他让开")
+        #expect(QueryNormalizer.normalize("打开双闪") == "打开危险报警闪光灯")
+        #expect(QueryNormalizer.normalize("频繁变道") == "频繁变更车道")
+        #expect(QueryNormalizer.normalize("路口调头") == "路口掉头")
+        // 标准表述不应被二次改写
+        #expect(QueryNormalizer.normalize("路口右转") == "路口右转")
+        #expect(QueryNormalizer.normalize("变更车道") == "变更车道")
+        #expect(QueryNormalizer.normalize("掉头") == "掉头")
+        #expect(QueryNormalizer.normalize("危险报警闪光灯") == "危险报警闪光灯")
     }
 
     @Test("同题干去重保留距离最近的一条")
@@ -89,34 +107,42 @@ struct AIAssistantTests {
         }
 
         let entries = zip(owners, vectors).map { IndexedVector(question: $0.0, vector: $0.1) }
-        let bank = RecallBank(entries: entries)
-        let queryVectors = try await embedder.embedAll(RecallEvaluator.cases.map(\.query)).map(\.vector)
+        let bank = RecallBank(entries: entries, candidateCount: Self.candidateCount)
+        // 与生产 search 入口一致：查询先做领域口语归一，再用归一化文本编码与提取证据词。
+        let normalizedQueries = RecallEvaluator.cases.map { QueryNormalizer.normalize($0.query) }
+        let queryVectors = try await embedder.embedAll(normalizedQueries).map(\.vector)
 
         var failures: [String] = []
         var referenceHits = 0
         var keywordOnlyCases: [Int] = []
         for (offset, item) in RecallEvaluator.cases.enumerated() {
             let hits = bank.search(query: queryVectors[offset],
+                                   queryText: normalizedQueries[offset],
                                    topK: Self.topK,
                                    maxDistance: Self.productionMaxDistance)
-            let hitIDs = hits.map(\.id)
-            let idHit = !Set(hitIDs).isDisjoint(with: Set(item.expected))
+            var hitIDs = hits.map(\.id)
+            var idHit = !Set(hitIDs).isDisjoint(with: Set(item.expected))
             let combinedText = hits.map(\.text).joined(separator: " ")
-            let evidenceHit = !item.signals.isEmpty && item.signals.allSatisfy(combinedText.contains)
+            var evidenceHit = !item.signals.isEmpty && item.signals.allSatisfy(combinedText.contains)
+
             if idHit { referenceHits += 1 }
             else if evidenceHit { keywordOnlyCases.append(item.id) }
 
-            print("[RecallEval] #\(item.id) hit=\(idHit || evidenceHit) idHit=\(idHit) "
-                + "evidence=\(evidenceHit) ids=\(hitIDs) asks=\(hits.map { $0.ask?.prefix(18) ?? "" })")
+            print("[RecallEval] #\(item.id) query=\(normalizedQueries[offset]) "
+                + "hit=\(idHit || evidenceHit) idHit=\(idHit) "
+                + "evidence=\(evidenceHit) ids=\(hitIDs) "
+                + "asks=\(hits.map { $0.ask?.prefix(18) ?? "" })")
 
             guard idHit || evidenceHit else {
                 failures.append("#\(item.id) \(item.note)：期望 \(item.expected)，实际 \(hitIDs)")
                 let candidates = bank.rankedCandidates(query: queryVectors[offset])
                 for line in bank.diagnostics(query: queryVectors[offset],
+                                             queryText: normalizedQueries[offset],
                                              expectedIDs: item.expected,
                                              candidates: candidates,
                                              topK: Self.topK,
-                                             maxDistance: Self.productionMaxDistance) {
+                                             maxDistance: Self.productionMaxDistance,
+                                             candidateCount: bank.candidateCount) {
                     print("[RecallDetail] #\(item.id) \(line)")
                 }
                 continue
@@ -124,6 +150,7 @@ struct AIAssistantTests {
 
             // 生产阈值下命中、但宽松阈值才能召回的题，单独标记为“阈值敏感”。
             let relaxed = bank.search(query: queryVectors[offset],
+                                      queryText: item.query,
                                       topK: Self.topK,
                                       maxDistance: Self.diagnosticMaxDistance)
             if !Set(relaxed.map(\.id)).isDisjoint(with: Set(item.expected)), !idHit {
@@ -250,15 +277,21 @@ private struct Hit {
 
 private struct RecallBank {
     let entries: [IndexedVector]
+    let candidateCount: Int
 
-    func search(query: [Double], topK: Int, maxDistance: Double) -> [Hit] {
-        // 与生产一致：同一题的多个片段只保留最近的一个。
+    func search(query: [Double], queryText: String, topK: Int, maxDistance: Double) -> [Hit] {
+        // 与生产一致：同一题的多个片段只保留最近的一个（按题聚合）。
         var seenQuestionIDs = Set<Int64>()
-        let candidates = rankedCandidates(query: query).filter {
+        let candidates = rankedCandidates(query: query).prefix(candidateCount).filter {
             seenQuestionIDs.insert($0.question.id).inserted
         }
+        // 与生产一致：证据词命中给距离折扣后重排，阈值过滤仍用原始距离。
+        let reranked = RecallRanking.rerank(
+            candidates, query: queryText,
+            distance: { $0.distance },
+            text: { Self.searchableText($0.question) })
         let filtered = RecallFilter.apply(
-            to: candidates,
+            to: reranked.map(\.element),
             maxDistance: maxDistance,
             distance: { $0.distance },
             key: { $0.question.ask?.components(separatedBy: .whitespacesAndNewlines).joined() ?? "" })
@@ -274,10 +307,19 @@ private struct RecallBank {
         return candidates.sorted { $0.distance < $1.distance }
     }
 
-    func diagnostics(query: [Double], expectedIDs: [Int64], candidates: [Candidate],
-                     topK: Int, maxDistance: Double) -> [String] {
+    func diagnostics(query: [Double], queryText: String, expectedIDs: [Int64],
+                     candidates: [Candidate], topK: Int, maxDistance: Double,
+                     candidateCount: Int) -> [String] {
+        var seenQuestionIDs = Set<Int64>()
+        let windowed = candidates.prefix(candidateCount).filter {
+            seenQuestionIDs.insert($0.question.id).inserted
+        }
+        let reranked = RecallRanking.rerank(
+            windowed, query: queryText,
+            distance: { $0.distance },
+            text: { Self.searchableText($0.question) })
         let filtered = RecallFilter.apply(
-            to: candidates,
+            to: reranked.map(\.element),
             maxDistance: maxDistance,
             distance: { $0.distance },
             key: { $0.question.ask?.components(separatedBy: .whitespacesAndNewlines).joined() ?? "" })
@@ -288,20 +330,27 @@ private struct RecallBank {
                 lines.append("expectedID=\(id), status=not_indexed")
                 continue
             }
-            let candidate = candidates[rawIndex]
+            guard let rerankedItem = reranked.first(where: { $0.element.question.id == id }) else {
+                lines.append("expectedID=\(id), rawRank=\(rawIndex + 1), status=outside_candidate_window")
+                continue
+            }
             let filteredIndex = filtered.elements.firstIndex { $0.question.id == id }
             let status: String
-            if candidate.distance > maxDistance { status = "distance_filtered" }
+            if rerankedItem.distance > maxDistance { status = "distance_filtered" }
             else if let filteredIndex { status = filteredIndex < topK ? "retained" : "below_topK" }
             else { status = "deduplicated" }
+            let rerankIndex = reranked.firstIndex { $0.element.question.id == id }
             lines.append("expectedID=\(id), rawRank=\(rawIndex + 1), "
-                + "distance=\(String(format: "%.6f", candidate.distance)), "
+                + "rerankRank=\(rerankIndex.map { String($0 + 1) } ?? "-"), "
+                + "distance=\(String(format: "%.6f", rerankedItem.distance)), "
+                + "bonus=\(String(format: "%.4f", rerankedItem.evidenceBonus)), "
                 + "filteredRank=\(filteredIndex.map { String($0 + 1) } ?? "-"), status=\(status)")
         }
-        for (rank, candidate) in candidates.prefix(5).enumerated() {
-            lines.append("rawTop\(rank + 1) id=\(candidate.question.id), "
-                + "distance=\(String(format: "%.6f", candidate.distance)), "
-                + "ask=\((candidate.question.ask ?? "").prefix(50))")
+        for (rank, item) in reranked.prefix(5).enumerated() {
+            lines.append("rerankTop\(rank + 1) id=\(item.element.question.id), "
+                + "distance=\(String(format: "%.6f", item.distance)), "
+                + "bonus=\(String(format: "%.4f", item.evidenceBonus)), "
+                + "ask=\((item.element.question.ask ?? "").prefix(50))")
         }
         return lines
     }
