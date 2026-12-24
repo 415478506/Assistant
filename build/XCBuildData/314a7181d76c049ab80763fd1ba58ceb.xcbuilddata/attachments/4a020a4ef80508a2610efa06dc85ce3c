@@ -1,0 +1,4 @@
+module CoreAIShared {
+header "CoreAIShared-Swift.h"
+export *
+}

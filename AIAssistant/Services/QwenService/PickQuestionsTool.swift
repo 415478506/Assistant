@@ -20,7 +20,7 @@ nonisolated struct PickQuestionsTool: Tool {
         try Task.checkCancellation()
         let count = Self.parseCount(arguments.count)
         let subject = Self.parseSubject(arguments.subject)
-        print("[Tool] pick_questions started: count=\(count), subject=\(arguments.subject)")
+        debugLog("[Tool] pick_questions started: count=\(count), subject=\(arguments.subject)")
 
         let repository = try await MainActor.run { try QuestionRepository.shared() }
         let questions = try repository.randomQuestions(count: count, subject: subject)
@@ -40,8 +40,8 @@ nonisolated struct PickQuestionsTool: Tool {
             ]
         }
         let data = try JSONSerialization.data(withJSONObject: entries,
-                                              options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
-        print("[Tool] pick_questions completed: \(questions.count) questions")
+                                              options: [.sortedKeys, .withoutEscapingSlashes])
+        debugLog("[Tool] pick_questions completed: \(questions.count) questions")
         return String(decoding: data, as: UTF8.self)
     }
 

@@ -7,22 +7,22 @@ class AssistantVM: ObservableObject {
     @Published var messages: [ChatMessage] = []
     @Published var isLoading = false
 
-    private let serverManager = ServerManager()
+    private let serverManager = ServerManager.live()
     private var streamTask: Task<Void, Never>?
     private var activeMessageID: UUID?
 
     func send(text: String) {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isLoading else { return }
-        print("[User] ----- begin: chars=\(text.count) -----")
-        print(text)
-        print("[User] ----- end -----")
+        debugLog("[User] ----- begin: chars=\(text.count) -----")
+        debugLog(text)
+        debugLog("[User] ----- end -----")
 
         let requestHistory = ConversationHistory.completedMessages(from: messages)
-        let messagesForRequest = [ChatCompletionMessage(role: .system, content: ServerManager.systemPrompt)]
+        let messagesForRequest = [ChatCompletionMessage(role: .system, content: DrivePrompt.tutor)]
             + requestHistory + [ChatCompletionMessage(role: .user, content: text)]
         let request = StreamRequest(messages: messagesForRequest)
-        print("[Chat] history=\(requestHistory.count)")
+        debugLog("[Chat] history=\(requestHistory.count)")
 
         messages.append(ChatMessage(role: .user, content: text))
         let reply = ChatMessage(role: .assistant, content: "", status: .streaming)

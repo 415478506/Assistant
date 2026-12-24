@@ -35,8 +35,7 @@ actor QwenService {
 
 @available(iOS 27.0, macOS 27.0, *)
 extension QwenService {
-    func streamDelta(request: StreamRequest, maximumResponseTokens: Int = 2048,
-                     useTools: Bool = true) -> AsyncThrowingStream<String, Error> {
+    func streamDelta(request: StreamRequest, maximumResponseTokens: Int = 2048) -> AsyncThrowingStream<String, Error> {
         // 共享引擎带有可变 KV 状态；新请求先取消并等待上一轮完全退出。
         let previousTask = generationTask
         previousTask?.cancel()
@@ -51,7 +50,7 @@ extension QwenService {
                         throw AIModelError.invalidMessages
                     }
 
-                    let session = try await makeSession(request: request, useTools: useTools)
+                    let session = try await makeSession(request: request)
 
                     try Task.checkCancellation()
                     let options = GenerationOptions(
@@ -67,20 +66,20 @@ extension QwenService {
                         }
                     }
 
-                    print("[Qwen] response completed: \(emittedCharacters) chars, \(elapsedSeconds(since: responseStart))s")
+                    debugLog("[Qwen] response completed: \(emittedCharacters) chars, \(elapsedSeconds(since: responseStart))s")
                     continuation.finish()
                 } catch {
 
                     if Task.isCancelled {
-                        print("[Qwen] response cancelled: \(emittedCharacters) chars")
+                        debugLog("[Qwen] response cancelled: \(emittedCharacters) chars")
                         continuation.finish()
                     } else {
                         if let repetition = responseText.detectedRepetition {
-                            print("[Qwen] repetitive suffix: unitScalars=\(repetition.unitScalarCount), "
+                            debugLog("[Qwen] repetitive suffix: unitScalars=\(repetition.unitScalarCount), "
                                 + "repetitions=\(repetition.repetitions), "
                                 + "repeatedScalars=\(repetition.repeatedScalarCount), emittedCharacters=\(emittedCharacters)")
                         }
-                        print("[Qwen] response failed: \(errorSummary(error))")
+                        debugLog("[Qwen] response failed: \(errorSummary(error))")
                         continuation.finish(throwing: error)
                     }
                 }
@@ -102,6 +101,11 @@ extension QwenService {
         _ = try? await loadCoreAIModel()
     }
 
+    /// 模型已加载并保留在内存中时为 true；加载中、失败或释放后为 false。
+     func isPrewarmed() -> Bool {
+        coreAIModel != nil
+    }
+
     private var localModelURL: URL? {
         // 模型目录可能以 `<name>.bundle` 形式放进包（Xcode 会整包拷贝），也可能是不带后缀的目录。
         Bundle.main.url(forResource: modelName, withExtension: "bundle")
@@ -112,23 +116,23 @@ extension QwenService {
         if let model = coreAIModel { return model }
         if let loadTask { return try await loadTask.value }
         guard let modelURL = localModelURL else {
-            print("[Qwen] model resource missing: \(modelName)")
+            debugLog("[Qwen] model resource missing: \(modelName)")
             throw AIModelError.modelResourceMissing
         }
         let task = Task {
             let start = ContinuousClock.now
             let os = ProcessInfo.processInfo.operatingSystemVersionString
             do {
-                print("[Qwen] loading model: \(modelURL.lastPathComponent)")
+                debugLog("[Qwen] loading model: \(modelURL.lastPathComponent)")
                 try Task.checkCancellation()
                 let model = try await CoreAILanguageModel(
                     resourcesAt: modelURL,
                     mode: .eager
                 )
-                print("[Qwen] model ready: \(elapsedSeconds(since: start))s, tools=\(tools.map { $0.name })")
+                debugLog("[Qwen] model ready: \(elapsedSeconds(since: start))s, tools=\(tools.map { $0.name })")
                 return model
             } catch {
-                print("[Qwen] model load failed: elapsed=\(elapsedSeconds(since: start))s, "
+                debugLog("[Qwen] model load failed: elapsed=\(elapsedSeconds(since: start))s, "
                     + "OS=\(os), error=\(errorSummary(error))")
                 throw error
             }
@@ -161,14 +165,11 @@ extension QwenService {
 
 @available(iOS 27.0, macOS 27.0, *)
 extension QwenService {
-    private func makeSession(request: StreamRequest, useTools: Bool) async throws -> LanguageModelSession {
+    private func makeSession(request: StreamRequest) async throws -> LanguageModelSession {
         try Task.checkCancellation()
-        let availableTools: [any Tool] = useTools ? tools : []
-        let requiredTools = ToolRequirement.requiredTools(
-            for: request.messages.last?.content ?? "", tools: availableTools
+        let activeTools = ToolRequirement.requiredTools(
+            for: request.messages.last?.content ?? "", tools: tools
         )
-        // required 只保证调用工具；候选集还需限制到当前请求实际匹配的工具。
-        let activeTools = requiredTools.isEmpty ? availableTools : requiredTools
         let transcript = makeTranscript(request: request, tools: activeTools)
         let localModel = try await loadCoreAIModel()
         let supportsTools = localModel.capabilities.contains(.toolCalling)
@@ -195,7 +196,7 @@ extension QwenService {
         )
         let mode = tools.isEmpty ? "disallowed"
             : (required ? (tools.count == 1 ? "required→disallowed" : "required→allowed") : "allowed")
-        print("[Qwen] request: messages=\(request.messages.count), tools=\(tools.count), "
+        debugLog("[Qwen] request: messages=\(request.messages.count), tools=\(tools.count), "
             + "toolNames=\(tools.map { $0.name }), toolMode=\(mode)")
         return LanguageModelSession(profile: QwenToolProfile(
             model: model, tools: tools, instructions: instructions.joined(separator: "\n"), requiresTool: required

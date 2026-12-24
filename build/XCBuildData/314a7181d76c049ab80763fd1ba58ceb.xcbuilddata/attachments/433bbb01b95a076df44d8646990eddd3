@@ -1,0 +1,59 @@
+{
+  "" : {
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests-primary.dia",
+    "emit-module-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests-primary-emit-module.dia",
+    "pch" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests-primary.swiftdeps"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistantTests/AIAssistantTests.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/AIAssistantTests~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistantTests/ChatRouterTests.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/ChatRouterTests.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/ChatRouterTests.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/ChatRouterTests.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/ChatRouterTests.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/ChatRouterTests.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/ChatRouterTests.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/ChatRouterTests.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/ChatRouterTests~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistantTests/QuestionAnswerPromptTests.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/QuestionAnswerPromptTests.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/QuestionAnswerPromptTests.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/QuestionAnswerPromptTests.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/QuestionAnswerPromptTests.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/QuestionAnswerPromptTests.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/QuestionAnswerPromptTests.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/QuestionAnswerPromptTests.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/QuestionAnswerPromptTests~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistantTests/Qwen3ConfigurationTests.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/Qwen3ConfigurationTests.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/Qwen3ConfigurationTests.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/Qwen3ConfigurationTests.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/Qwen3ConfigurationTests.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/Qwen3ConfigurationTests.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/Qwen3ConfigurationTests.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/Qwen3ConfigurationTests.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/Qwen3ConfigurationTests~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistantTests/RecallPipelineTests.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/RecallPipelineTests.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/RecallPipelineTests.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/RecallPipelineTests.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/RecallPipelineTests.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/RecallPipelineTests.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/RecallPipelineTests.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/RecallPipelineTests.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistantTests.build/Objects-normal/arm64/RecallPipelineTests~partial.swiftmodule"
+  }
+}

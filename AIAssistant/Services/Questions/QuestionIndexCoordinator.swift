@@ -22,26 +22,28 @@ final class QuestionIndexCoordinator {
             let signature = try await repository.indexSignature()
             let indexedCount = try await repository.indexedQuestionCount()
             if indexedCount > 0, defaults.string(forKey: Self.signatureKey) == signature {
-                print("[QuestionIndex] skip: \(indexedCount) 条向量已是最新")
+                debugLog("[QuestionIndex] skip: \(indexedCount) 条向量已是最新")
+                // 后台预取资源，不阻塞启动；冷启动首问就不必等下载
+                try await repository.prepareEmbedding()
                 return
             }
 
-            print("[QuestionIndex] sync needed, indexed=\(indexedCount), signature=\(signature)")
-            print("[QuestionIndex] preparing embedding assets")
+            debugLog("[QuestionIndex] sync needed, indexed=\(indexedCount), signature=\(signature)")
+            debugLog("[QuestionIndex] preparing embedding assets")
             try await repository.prepareEmbedding()
-            print("[QuestionIndex] embedding assets ready")
+            debugLog("[QuestionIndex] embedding assets ready")
 
             let start = Date()
             let result = try await repository.synchronizeIndex { done, total in
                 if done == total || done % 500 == 0 {
-                    print("[QuestionIndex] progress \(done)/\(total)")
+                    debugLog("[QuestionIndex] progress \(done)/\(total)")
                 }
             }
             defaults.set(signature, forKey: Self.signatureKey)
             let elapsed = String(format: "%.1f", Date().timeIntervalSince(start))
-            print("[QuestionIndex] done in \(elapsed)s, indexed=\(result.indexed), skipped=\(result.skipped), rebuilt=\(result.rebuilt)")
+            debugLog("[QuestionIndex] done in \(elapsed)s, indexed=\(result.indexed), skipped=\(result.skipped), rebuilt=\(result.rebuilt)")
         } catch {
-            print("[QuestionIndex] failed: \(error)")
+            debugLog("[QuestionIndex] failed: \(error)")
         }
     }
 }

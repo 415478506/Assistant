@@ -2,11 +2,14 @@ import Foundation
 
 /// 召回结果的后处理：按距离阈值过滤，并对同一题干去重。
 /// 只处理排序好的候选，因此保留顺序，第一条即最相关。
-nonisolated enum RecallFilter {
+enum RecallFilter {
+
     struct Outcome<Element> {
         let elements: [Element]
         let droppedByDistance: Int
         let droppedByDuplicate: Int
+        /// 因距离被砍的候选里，距离最近的那条的数值；nil = 没有因距离被砍。
+        let nearestDroppedDistance: Double?
     }
 
     static func apply<Element>(to elements: [Element],
@@ -17,9 +20,15 @@ nonisolated enum RecallFilter {
         var kept: [Element] = []
         var droppedByDistance = 0
         var droppedByDuplicate = 0
+        var nearestDropped: Double? = nil
+
         for element in elements {
-            guard distance(element) <= maxDistance else {
+            let value = distance(element)
+            guard value <= maxDistance else {
                 droppedByDistance += 1
+                if nearestDropped == nil || value < nearestDropped! {
+                    nearestDropped = value
+                }
                 continue
             }
             if let key = key(element), !key.isEmpty {
@@ -31,8 +40,10 @@ nonisolated enum RecallFilter {
             }
             kept.append(element)
         }
+
         return Outcome(elements: kept,
                        droppedByDistance: droppedByDistance,
-                       droppedByDuplicate: droppedByDuplicate)
+                       droppedByDuplicate: droppedByDuplicate,
+                       nearestDroppedDistance: nearestDropped)
     }
 }

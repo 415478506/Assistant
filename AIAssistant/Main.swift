@@ -16,8 +16,11 @@ import SwiftUI
                     let start = ContinuousClock.now
                     await questionIndex.start()
                     let seconds = start.duration(to: .now).components.seconds
-                    print("[Startup] questionIndex finished, elapsed=\(seconds)s")
+                    debugLog("[Startup] questionIndex finished, elapsed=\(seconds)s")
                     modelPrewarm.startDeferred()
+       
+//                    await RecallRankingProbe.run()
+                    
                 }
         }
     }

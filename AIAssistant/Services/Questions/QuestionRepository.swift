@@ -74,12 +74,15 @@ nonisolated final class QuestionRepository: Sendable {
     /// 语义召回，距离越小越相关；科目、章节、题型会与最近邻在同一个 ObjectBox 查询里生效。
     func search(_ query: String,
                 subject: Question.Subject? = nil,
-                section: Int? = nil,
                 kind: Question.Kind? = nil,
-                topK: Int = 8,
-                maxDistance: Double = 0.3) async throws -> [Match] {
-        try await vectors.search(query, subject: subject, section: section, kind: kind,
-                                 topK: topK, maxDistance: maxDistance)
+                topK: Int = RAGConfiguration.topK,
+                maxDistance: Double = RAGConfiguration.maxDistance) async throws -> [Match] {
+        let sections = (try? database.sections()) ?? []
+        let section = SectionMatcher.resolve(query, sections: sections)
+        let result = try await vectors.search(query, subject: subject, section: section, kind: kind,
+                                                      topK: topK, maxDistance: maxDistance)
+        await RecallLog.append(query: query, matches: result)
+        return result
     }
 
     // MARK: - 向量索引

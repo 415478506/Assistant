@@ -136,6 +136,11 @@ struct AssistantView: View {
                         }
                 }
 
+                // 引用元数据独立于模型正文；即使模型没有写 [1]，也要能查看原题。
+                if message.role == .assistant, !message.content.isEmpty, !message.citations.isEmpty {
+                    citationList(message.citations)
+                }
+
                 if message.status == .streaming {
                     TypingIndicator()
                         .padding(.top, 6)
@@ -249,6 +254,40 @@ struct AssistantView: View {
                     })
             }
         }
+    }
+
+    private func citationList(_ citations: [QuestionCitation]) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Text("参考题目")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+
+            ForEach(citations) { citation in
+                Button {
+                    isInputFocused = false
+                    selectedQuestion = citation.question
+                } label: {
+                    HStack(alignment: .top, spacing: 8) {
+                        Text("[\(citation.number)]")
+                            .foregroundStyle(accent)
+                        Text(citation.question.ask ?? "查看原题")
+                            .foregroundStyle(.primary)
+                            .lineLimit(2)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(.secondary)
+                    }
+                    .font(.caption)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+                    .background(surface.opacity(0.75), in: RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("查看参考题目 \(citation.number)：\(citation.question.ask ?? "")")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 12)
     }
 
     private var compactMarkdownTheme: Theme {

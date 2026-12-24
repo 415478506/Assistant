@@ -1,0 +1,45 @@
+{
+  "buildCommand" : {
+    "command" : "build",
+    "skipDependencies" : false,
+    "style" : "buildAndRun"
+  },
+  "configuredTargets" : [
+    {
+      "guid" : "4da409ed4eb3495232cfd26203cc192543cfe39f5c331ef9a175f898d411f4ca"
+    }
+  ],
+  "containerPath" : "/Users/agent/Desktop/Agent/Assistant/AIAssistant.xcodeproj",
+  "continueBuildingAfterErrors" : false,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : false,
+  "parameters" : {
+    "action" : "build",
+    "configurationName" : "Debug",
+    "overrides" : {
+      "commandLine" : {
+        "table" : {
+          "BUNDLE_LOADER" : "",
+          "CODE_SIGNING_ALLOWED" : "NO",
+          "SDKROOT" : "iphoneos27.3",
+          "TEST_HOST" : ""
+        }
+      },
+      "synthesized" : {
+        "table" : {
+          "ACTION" : "build",
+          "ENABLE_PREVIEWS" : "NO",
+          "ENABLE_XOJIT_PREVIEWS" : "NO",
+          "TOOLCHAINS" : "com.apple.dt.toolchain.Metal.32023.925.10 $(inherited)"
+        }
+      }
+    }
+  },
+  "schedulerLaneWidthOverride" : 2,
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : false,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}

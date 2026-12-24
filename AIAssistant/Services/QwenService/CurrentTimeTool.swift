@@ -15,10 +15,10 @@ nonisolated struct CurrentTimeTool: Tool {
 
     func call(arguments: Arguments) async throws -> String {
         try Task.checkCancellation()
-        print("[Tool] get_current_time started, timeZone=\(arguments.timeZoneIdentifier)")
+        debugLog("[Tool] get_current_time started, timeZone=\(arguments.timeZoneIdentifier)")
         let result = try DeviceTimeService().currentTime(in: arguments.timeZoneIdentifier)
         try Task.checkCancellation()
-        print("[Tool] get_current_time completed")
+        debugLog("[Tool] get_current_time completed")
         return result
     }
 }

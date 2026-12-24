@@ -1,0 +1,329 @@
+{
+  "" : {
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CoreAIShared-primary.dia",
+    "emit-module-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CoreAIShared-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CoreAIShared-primary-emit-module.dia",
+    "pch" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CoreAIShared-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CoreAIShared-primary.swiftdeps"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Bundle/BundleKind.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BundleKind.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BundleKind.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BundleKind.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BundleKind.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BundleKind.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BundleKind.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BundleKind.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BundleKind~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Bundle/FunctionMap.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FunctionMap.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FunctionMap.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FunctionMap.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FunctionMap.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FunctionMap.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FunctionMap.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FunctionMap.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FunctionMap~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Bundle/ModelBundle.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelBundle.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelBundle.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelBundle.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelBundle.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelBundle.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelBundle.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelBundle.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelBundle~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Image/CGImageUtils.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CGImageUtils.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CGImageUtils.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CGImageUtils.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CGImageUtils.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CGImageUtils.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CGImageUtils.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CGImageUtils.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CGImageUtils~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Image/ImagePreprocessor.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ImagePreprocessor.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ImagePreprocessor.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ImagePreprocessor.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ImagePreprocessor.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ImagePreprocessor.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ImagePreprocessor.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ImagePreprocessor.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ImagePreprocessor~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Image/OverlayPalette.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/OverlayPalette.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/OverlayPalette.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/OverlayPalette.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/OverlayPalette.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/OverlayPalette.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/OverlayPalette.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/OverlayPalette.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/OverlayPalette~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Logger/Logger.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Logger.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Logger.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Logger.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Logger.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Logger.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Logger.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Logger.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Logger~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Profiling/InstrumentsProfiler.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/InstrumentsProfiler.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/InstrumentsProfiler.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/InstrumentsProfiler.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/InstrumentsProfiler.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/InstrumentsProfiler.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/InstrumentsProfiler.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/InstrumentsProfiler.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/InstrumentsProfiler~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/RNG/NumPyRandomSource.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NumPyRandomSource.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NumPyRandomSource.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NumPyRandomSource.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NumPyRandomSource.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NumPyRandomSource.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NumPyRandomSource.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NumPyRandomSource.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NumPyRandomSource~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/RNG/NvRandomSource.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NvRandomSource.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NvRandomSource.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NvRandomSource.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NvRandomSource.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NvRandomSource.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NvRandomSource.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NvRandomSource.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NvRandomSource~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/RNG/RandomSource.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/RandomSource.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/RandomSource.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/RandomSource.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/RandomSource.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/RandomSource.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/RandomSource.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/RandomSource.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/RandomSource~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/RNG/SeededRandomNumberGenerator.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SeededRandomNumberGenerator.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SeededRandomNumberGenerator.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SeededRandomNumberGenerator.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SeededRandomNumberGenerator.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SeededRandomNumberGenerator.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SeededRandomNumberGenerator.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SeededRandomNumberGenerator.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SeededRandomNumberGenerator~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/RNG/TorchRandomSource.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/TorchRandomSource.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/TorchRandomSource.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/TorchRandomSource.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/TorchRandomSource.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/TorchRandomSource.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/TorchRandomSource.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/TorchRandomSource.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/TorchRandomSource~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/AntialiasTaps.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/AntialiasTaps.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/AntialiasTaps.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/AntialiasTaps.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/AntialiasTaps.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/AntialiasTaps.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/AntialiasTaps.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/AntialiasTaps.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/AntialiasTaps~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/BackpressuredStream.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BackpressuredStream.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BackpressuredStream.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BackpressuredStream.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BackpressuredStream.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BackpressuredStream.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BackpressuredStream.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BackpressuredStream.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BackpressuredStream~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/BilinearResampler.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BilinearResampler.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BilinearResampler.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BilinearResampler.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BilinearResampler.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BilinearResampler.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BilinearResampler.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BilinearResampler.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/BilinearResampler~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/Duration+Time.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Duration+Time.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Duration+Time.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Duration+Time.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Duration+Time.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Duration+Time.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Duration+Time.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Duration+Time.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/Duration+Time~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/FileSize.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FileSize.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FileSize.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FileSize.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FileSize.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FileSize.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FileSize.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FileSize.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FileSize~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/MaskBitset.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/MaskBitset.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/MaskBitset.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/MaskBitset.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/MaskBitset.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/MaskBitset.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/MaskBitset.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/MaskBitset.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/MaskBitset~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/ModelIONameResolver.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelIONameResolver.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelIONameResolver.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelIONameResolver.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelIONameResolver.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelIONameResolver.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelIONameResolver.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelIONameResolver.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelIONameResolver~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/ModelStructure.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelStructure.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelStructure.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelStructure.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelStructure.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelStructure.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelStructure.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelStructure.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ModelStructure~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/NDArray+Helpers.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NDArray+Helpers.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NDArray+Helpers.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NDArray+Helpers.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NDArray+Helpers.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NDArray+Helpers.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NDArray+Helpers.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NDArray+Helpers.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NDArray+Helpers~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/NpyArray.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NpyArray.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NpyArray.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NpyArray.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NpyArray.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NpyArray.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NpyArray.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NpyArray.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/NpyArray~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/ResourceManaging.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ResourceManaging.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ResourceManaging.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ResourceManaging.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ResourceManaging.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ResourceManaging.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ResourceManaging.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ResourceManaging.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/ResourceManaging~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Runtime/VectorMath.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VectorMath.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VectorMath.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VectorMath.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VectorMath.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VectorMath.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VectorMath.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VectorMath.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VectorMath~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Text/CLIPTokenizer.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CLIPTokenizer.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CLIPTokenizer.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CLIPTokenizer.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CLIPTokenizer.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CLIPTokenizer.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CLIPTokenizer.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CLIPTokenizer.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/CLIPTokenizer~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Video/FrameSamplingStrategy.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FrameSamplingStrategy.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FrameSamplingStrategy.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FrameSamplingStrategy.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FrameSamplingStrategy.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FrameSamplingStrategy.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FrameSamplingStrategy.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FrameSamplingStrategy.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/FrameSamplingStrategy~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Video/SequentialVideoReader.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SequentialVideoReader.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SequentialVideoReader.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SequentialVideoReader.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SequentialVideoReader.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SequentialVideoReader.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SequentialVideoReader.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SequentialVideoReader.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/SequentialVideoReader~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Video/StreamingVideoWriter.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/StreamingVideoWriter.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/StreamingVideoWriter.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/StreamingVideoWriter.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/StreamingVideoWriter.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/StreamingVideoWriter.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/StreamingVideoWriter.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/StreamingVideoWriter.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/StreamingVideoWriter~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Video/VideoFrameExtractor.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoFrameExtractor.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoFrameExtractor.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoFrameExtractor.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoFrameExtractor.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoFrameExtractor.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoFrameExtractor.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoFrameExtractor.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoFrameExtractor~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Video/VideoInput.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoInput.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoInput.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoInput.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoInput.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoInput.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoInput.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoInput.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoInput~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/swift/Sources/CoreAIShared/Video/VideoWriter.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoWriter.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoWriter.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoWriter.dia",
+    "index-unit-output-path" : "/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoWriter.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoWriter.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoWriter.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoWriter.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/Dependencies/coreai-models-main/build/coreai-models.build/Debug-iphoneos/CoreAIShared-t.build/Objects-normal/arm64/VideoWriter~partial.swiftmodule"
+  }
+}

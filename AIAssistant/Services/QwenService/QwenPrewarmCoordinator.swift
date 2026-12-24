@@ -13,12 +13,11 @@ final class QwenPrewarmCoordinator {
         guard !isRunning else { return }
         isRunning = true
         Task.detached(priority: .utility) {
-        
             let start = ContinuousClock.now
-            print("[QwenPrewarm] deferred start")
+            debugLog("[QwenPrewarm] deferred start")
             await QwenService.shared.prewarm()
             let seconds = start.duration(to: .now).components.seconds
-            print("[QwenPrewarm] finished, elapsed=\(seconds)s")
+            debugLog("[QwenPrewarm] finished, elapsed=\(seconds)s")
         }
     }
 

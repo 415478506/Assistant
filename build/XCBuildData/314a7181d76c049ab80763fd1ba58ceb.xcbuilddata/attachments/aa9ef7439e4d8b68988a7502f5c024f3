@@ -1,0 +1,4 @@
+module yyjson {
+umbrella header "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/yyjson/src/yyjson.h"
+export *
+}

@@ -2,6 +2,9 @@ Dependencies/
 DerivedData/
 AIAssistant/Services/Qwen/
 AIAssistantTests/
+!AIAssistantTests/
+AIAssistantTests/*
+!AIAssistantTests/ChatRouterTests.swift
 Tests/
 .build/
 .trae/

@@ -13,8 +13,8 @@ let package = Package(
             name: "QuestionStorage",
             dependencies: [.product(name: "GRDB", package: "GRDB.swift-master")],
             path: "AIAssistant/Services/Questions",
-            exclude: ["Vector", "RAG", "QuestionRepository.swift", "QuestionIndexCoordinator.swift"],
-            sources: ["Question.swift", "QuestionDatabase.swift",
+            exclude: ["ObjectBox", "RAG", "LocalDB/prepare_db.db", "QuestionRepository.swift", "QuestionIndexCoordinator.swift"],
+            sources: ["LocalDB/Question.swift", "LocalDB/QuestionDatabase.swift",
                       "QuestionEmbeddingText.swift", "RecallFilter.swift"]
         ),
         .target(

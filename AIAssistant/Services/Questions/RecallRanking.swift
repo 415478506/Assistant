@@ -20,15 +20,19 @@ nonisolated enum RecallRanking {
     static let bonusCap = 0.16
 
     /// 按证据词命中重排；输入需已按 questionID 聚合为每题一条。
+    /// `contextPenalty` 返回正值表示压低该条（如跨省噪音、图题），负值表示提权。
     static func rerank<Element>(
         _ elements: [Element],
         query: String,
         distance: (Element) -> Double,
-        text: (Element) -> String
+        text: (Element) -> String,
+        contextPenalty: ((Element) -> Double)? = nil
     ) -> [Ranked<Element>] {
         func plain(_ element: Element) -> Ranked<Element> {
             let d = distance(element)
-            return Ranked(element: element, distance: d, adjustedDistance: d, evidenceBonus: 0)
+            let p = contextPenalty?(element) ?? 0
+            return Ranked(element: element, distance: d,
+                          adjustedDistance: max(0, d + p), evidenceBonus: 0)
         }
         let terms = queryTerms(in: query)
         guard !terms.isEmpty, !elements.isEmpty else { return elements.map(plain) }
@@ -50,11 +54,14 @@ nonisolated enum RecallRanking {
                 texts[index].contains(pair.term) ? sum + pair.weight : sum
             }
             let bonus = self.bonusCap * hit / totalWeight
+            let penalty = contextPenalty?(element) ?? 0
             return Ranked(element: element, distance: d,
-                          adjustedDistance: max(0, d - bonus), evidenceBonus: bonus)
+                          adjustedDistance: max(0, d - bonus + penalty),
+                          evidenceBonus: bonus)
         }
         return ranked.sorted { $0.adjustedDistance < $1.adjustedDistance }
     }
+
 
     /// 提取查询里的候选证据词：连续汉字取 2-gram，连续字母数字整体保留。
     static func queryTerms(in query: String) -> [String] {

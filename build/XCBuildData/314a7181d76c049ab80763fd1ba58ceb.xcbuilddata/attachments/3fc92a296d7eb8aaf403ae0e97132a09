@@ -1,0 +1,49 @@
+{
+  "" : {
+    "diagnostics" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource-primary.dia",
+    "emit-module-dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource-primary-emit-module.dia",
+    "pch" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource-primary.swiftdeps"
+  },
+  "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/Sources/EventSource/AsyncEventsSequence.swift" : {
+    "const-values" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncEventsSequence.swiftconstvalues",
+    "dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncEventsSequence.d",
+    "diagnostics" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncEventsSequence.dia",
+    "index-unit-output-path" : "/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncEventsSequence.o",
+    "llvm-bc" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncEventsSequence.bc",
+    "object" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncEventsSequence.o",
+    "swift-dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncEventsSequence.swiftdeps",
+    "swiftmodule" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncEventsSequence~partial.swiftmodule"
+  },
+  "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/Sources/EventSource/AsyncSequence+Events.swift" : {
+    "const-values" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncSequence+Events.swiftconstvalues",
+    "dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncSequence+Events.d",
+    "diagnostics" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncSequence+Events.dia",
+    "index-unit-output-path" : "/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncSequence+Events.o",
+    "llvm-bc" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncSequence+Events.bc",
+    "object" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncSequence+Events.o",
+    "swift-dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncSequence+Events.swiftdeps",
+    "swiftmodule" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/AsyncSequence+Events~partial.swiftmodule"
+  },
+  "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/Sources/EventSource/EventSource+AsyncHTTPClient.swift" : {
+    "const-values" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource+AsyncHTTPClient.swiftconstvalues",
+    "dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource+AsyncHTTPClient.d",
+    "diagnostics" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource+AsyncHTTPClient.dia",
+    "index-unit-output-path" : "/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource+AsyncHTTPClient.o",
+    "llvm-bc" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource+AsyncHTTPClient.bc",
+    "object" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource+AsyncHTTPClient.o",
+    "swift-dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource+AsyncHTTPClient.swiftdeps",
+    "swiftmodule" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource+AsyncHTTPClient~partial.swiftmodule"
+  },
+  "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/Sources/EventSource/EventSource.swift" : {
+    "const-values" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource.swiftconstvalues",
+    "dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource.d",
+    "diagnostics" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource.dia",
+    "index-unit-output-path" : "/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource.o",
+    "llvm-bc" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource.bc",
+    "object" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource.o",
+    "swift-dependencies" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource.swiftdeps",
+    "swiftmodule" : "/Users/agent/Library/Developer/Xcode/DerivedData/AIAssistant-byvndpfjmetkmodwgcgqnrftgneq/SourcePackages/checkouts/EventSource/build/EventSource.build/Debug-iphoneos/EventSource-t.build/Objects-normal/arm64/EventSource~partial.swiftmodule"
+  }
+}

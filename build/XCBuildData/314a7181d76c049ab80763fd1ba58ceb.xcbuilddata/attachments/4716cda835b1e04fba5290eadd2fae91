@@ -1,0 +1,479 @@
+{
+  "" : {
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIAssistant-primary.dia",
+    "emit-module-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIAssistant-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIAssistant-primary-emit-module.dia",
+    "pch" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIAssistant-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIAssistant-primary.swiftdeps"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/AssistantVM.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantVM.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantVM.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantVM.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantVM.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantVM.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantVM.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantVM.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantVM~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/DebugLog.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DebugLog.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DebugLog.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DebugLog.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DebugLog.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DebugLog.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DebugLog.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DebugLog.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DebugLog~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Main.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Main.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Main.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Main.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Main.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Main.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Main.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Main.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Main~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Models.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Models.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Models.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Models.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Models.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Models.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Models.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Models.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Models~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Chat/ChatComposition.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatComposition.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatComposition.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatComposition.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatComposition.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatComposition.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatComposition.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatComposition.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatComposition~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Chat/ChatGenerator.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatGenerator.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatGenerator.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatGenerator.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatGenerator.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatGenerator.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatGenerator.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatGenerator.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatGenerator~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Chat/ChatPromptBuilder.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatPromptBuilder.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatPromptBuilder.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatPromptBuilder.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatPromptBuilder.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatPromptBuilder.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatPromptBuilder.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatPromptBuilder.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatPromptBuilder~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Chat/ChatRouter.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRouter.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRouter.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRouter.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRouter.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRouter.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRouter.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRouter.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRouter~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Chat/ChatTelemetry.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatTelemetry.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatTelemetry.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatTelemetry.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatTelemetry.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatTelemetry.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatTelemetry.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatTelemetry.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatTelemetry~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Chat/QuestionRetriever.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRetriever.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRetriever.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRetriever.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRetriever.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRetriever.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRetriever.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRetriever.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRetriever~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/ChatRequestPolicy.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRequestPolicy.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRequestPolicy.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRequestPolicy.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRequestPolicy.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRequestPolicy.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRequestPolicy.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRequestPolicy.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChatRequestPolicy~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Embedding/ChineseEmbeddingService.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChineseEmbeddingService.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChineseEmbeddingService.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChineseEmbeddingService.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChineseEmbeddingService.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChineseEmbeddingService.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChineseEmbeddingService.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChineseEmbeddingService.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ChineseEmbeddingService~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Embedding/SemanticSegmenter.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SemanticSegmenter.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SemanticSegmenter.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SemanticSegmenter.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SemanticSegmenter.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SemanticSegmenter.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SemanticSegmenter.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SemanticSegmenter.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SemanticSegmenter~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Embedding/TextChunker.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/TextChunker.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/TextChunker.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/TextChunker.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/TextChunker.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/TextChunker.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/TextChunker.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/TextChunker.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/TextChunker~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/DrivePrompt.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DrivePrompt.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DrivePrompt.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DrivePrompt.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DrivePrompt.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DrivePrompt.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DrivePrompt.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DrivePrompt.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DrivePrompt~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/LocalDB/Question.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Question.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Question.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Question.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Question.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Question.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Question.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Question.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/Question~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/LocalDB/QuestionDatabase.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionDatabase.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionDatabase.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionDatabase.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionDatabase.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionDatabase.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionDatabase.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionDatabase.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionDatabase~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/ObjectBox/EntityInfo-AIAssistant.generated.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/EntityInfo-AIAssistant.generated.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/EntityInfo-AIAssistant.generated.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/EntityInfo-AIAssistant.generated.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/EntityInfo-AIAssistant.generated.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/EntityInfo-AIAssistant.generated.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/EntityInfo-AIAssistant.generated.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/EntityInfo-AIAssistant.generated.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/EntityInfo-AIAssistant.generated~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/ObjectBox/QuestionVector.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVector.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVector.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVector.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVector.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVector.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVector.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVector.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVector~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/ObjectBox/QuestionVectorService.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorService.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorService.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorService.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorService.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorService.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorService.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorService.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorService~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/ObjectBox/QuestionVectorStore.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorStore.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorStore.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorStore.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorStore.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorStore.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorStore.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorStore.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionVectorStore~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/QueryComposer.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryComposer.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryComposer.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryComposer.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryComposer.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryComposer.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryComposer.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryComposer.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryComposer~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/QueryNormalizer.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryNormalizer.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryNormalizer.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryNormalizer.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryNormalizer.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryNormalizer.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryNormalizer.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryNormalizer.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QueryNormalizer~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/QuestionCitation.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCitation.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCitation.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCitation.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCitation.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCitation.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCitation.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCitation.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCitation~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/QuestionEmbeddingText.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionEmbeddingText.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionEmbeddingText.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionEmbeddingText.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionEmbeddingText.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionEmbeddingText.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionEmbeddingText.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionEmbeddingText.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionEmbeddingText~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/QuestionIndexCoordinator.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionIndexCoordinator.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionIndexCoordinator.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionIndexCoordinator.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionIndexCoordinator.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionIndexCoordinator.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionIndexCoordinator.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionIndexCoordinator.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionIndexCoordinator~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/QuestionPresentation.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionPresentation.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionPresentation.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionPresentation.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionPresentation.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionPresentation.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionPresentation.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionPresentation.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionPresentation~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/QuestionRepository.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRepository.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRepository.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRepository.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRepository.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRepository.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRepository.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRepository.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionRepository~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/RAG/QuestionChatPrompt.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionChatPrompt.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionChatPrompt.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionChatPrompt.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionChatPrompt.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionChatPrompt.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionChatPrompt.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionChatPrompt.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionChatPrompt~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/RecallFilter.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallFilter.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallFilter.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallFilter.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallFilter.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallFilter.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallFilter.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallFilter.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallFilter~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/RecallRanking.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallRanking.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallRanking.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallRanking.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallRanking.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallRanking.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallRanking.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallRanking.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RecallRanking~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/Questions/SectionMatcher.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SectionMatcher.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SectionMatcher.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SectionMatcher.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SectionMatcher.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SectionMatcher.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SectionMatcher.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SectionMatcher.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/SectionMatcher~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/AIModelError.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIModelError.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIModelError.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIModelError.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIModelError.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIModelError.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIModelError.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIModelError.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AIModelError~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/CurrentTimeTool.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/CurrentTimeTool.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/CurrentTimeTool.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/CurrentTimeTool.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/CurrentTimeTool.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/CurrentTimeTool.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/CurrentTimeTool.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/CurrentTimeTool.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/CurrentTimeTool~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/DeviceTimeService.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DeviceTimeService.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DeviceTimeService.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DeviceTimeService.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DeviceTimeService.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DeviceTimeService.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DeviceTimeService.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DeviceTimeService.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/DeviceTimeService~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/PickQuestionsTool.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/PickQuestionsTool.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/PickQuestionsTool.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/PickQuestionsTool.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/PickQuestionsTool.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/PickQuestionsTool.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/PickQuestionsTool.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/PickQuestionsTool.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/PickQuestionsTool~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/QwenLanguageModel.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenLanguageModel.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenLanguageModel.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenLanguageModel.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenLanguageModel.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenLanguageModel.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenLanguageModel.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenLanguageModel.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenLanguageModel~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/QwenPrewarmCoordinator.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenPrewarmCoordinator.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenPrewarmCoordinator.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenPrewarmCoordinator.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenPrewarmCoordinator.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenPrewarmCoordinator.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenPrewarmCoordinator.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenPrewarmCoordinator.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenPrewarmCoordinator~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/QwenResponseText.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenResponseText.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenResponseText.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenResponseText.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenResponseText.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenResponseText.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenResponseText.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenResponseText.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenResponseText~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/QwenService.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenService.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenService.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenService.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenService.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenService.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenService.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenService.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenService~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/QwenToolProfile.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenToolProfile.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenToolProfile.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenToolProfile.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenToolProfile.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenToolProfile.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenToolProfile.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenToolProfile.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QwenToolProfile~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/QwenService/ToolRequirement.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ToolRequirement.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ToolRequirement.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ToolRequirement.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ToolRequirement.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ToolRequirement.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ToolRequirement.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ToolRequirement.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ToolRequirement~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/RemoteService.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RemoteService.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RemoteService.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RemoteService.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RemoteService.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RemoteService.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RemoteService.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RemoteService.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/RemoteService~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Services/ServerManager.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ServerManager.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ServerManager.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ServerManager.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ServerManager.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ServerManager.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ServerManager.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ServerManager.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/ServerManager~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Views/AssistantView.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantView.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantView.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantView.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantView.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantView.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantView.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantView.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/AssistantView~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/AIAssistant/Views/QuestionCardView.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCardView.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCardView.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCardView.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCardView.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCardView.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCardView.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCardView.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/QuestionCardView~partial.swiftmodule"
+  },
+  "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/agent/Desktop/Agent/Assistant/build/AIAssistant.build/Debug-iphoneos/AIAssistant.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}
