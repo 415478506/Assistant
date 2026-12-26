@@ -6,6 +6,24 @@ nonisolated enum ChatRoute: Sendable, Equatable {
     case remote
 }
 
+/// 演示模式：把整条链路强制留在端侧。
+///
+/// 只影响两处：路由不再升云、本地失败不再回退远程。
+/// 检索、阈值、提示词、工具一律不动 —— 演示跑的必须是真实链路，不是另一套假逻辑。
+///
+/// 默认开启：云端后端尚未实现，`route=remote` 目前只会拿到一句失败提示，
+/// 而超纲与口语问题都会被判到 remote，演示现场必翻车。
+///
+/// 只活在本进程，不落盘：演示前开关一次即可，不需要跨启动保持。
+nonisolated enum DemoMode {
+    nonisolated(unsafe) private static var value = true
+
+    static var forceLocal: Bool {
+        get { value }
+        set { value = newValue }
+    }
+}
+
 @available(iOS 27.0, macOS 27.0, *)
 nonisolated enum ChatThermalState: Sendable {
     case normal
@@ -42,15 +60,16 @@ nonisolated enum RouteConfidence: Sendable, Equatable {
     /// - parameter query: 用户原始输入，只用来判断「这句话本来该不该查题库」。
     static func assess(_ retrieval: QuestionRetrieval?, query: String) -> RouteConfidence {
         // 寒暄和元指令本来就不查题库（ChatRequestPolicy 已经拦过），
-        // 这类输入由端侧一句话回应即可，不能因为「没检索到」被误判成超纲送去云端。
-        guard ChatRequestPolicy.shouldRetrieve(for: query) else { return .grounded }
-
         guard let best = retrieval?.matches.first else {
             // 检索跑过但一条都没过 maxDistance，说明题库里确实没有。
+            ChatTelemetry.shared.log("[RAG][Confidence] outOfDomain: no matches")
             return .outOfDomain
         }
 
-        return best.distance <= RAGConfiguration.highConfidenceDistance ? .grounded : .borderline
+        let confidence: RouteConfidence = best.distance <= RAGConfiguration.highConfidenceDistance
+            ? .grounded : .borderline
+        ChatTelemetry.shared.log("[RAG][Confidence] \(confidence): bestDistance=\(String(format: "%.4f", best.distance)), threshold=\(RAGConfiguration.highConfidenceDistance)")
+        return confidence
     }
 }
 
@@ -59,46 +78,43 @@ nonisolated protocol ChatRouting: Sendable {
     func route(for request: StreamRequest, confidence: RouteConfidence) -> ChatRoute
 }
 
-/// 纯路由规则；温度来源可注入，测试无需依赖设备状态。
+/// 纯路由规则；温度与演示开关都可注入，测试无需依赖设备状态或全局开关。
 @available(iOS 27.0, macOS 27.0, *)
 nonisolated struct ChatRouter: ChatRouting {
     private let thermalState: @Sendable () -> ChatThermalState
+    private let forceLocal: @Sendable () -> Bool
 
-    init(thermalState: @escaping @Sendable () -> ChatThermalState = { .current() }) {
+    init(thermalState: @escaping @Sendable () -> ChatThermalState = { .current() },
+         forceLocal: @escaping @Sendable () -> Bool = { DemoMode.forceLocal }) {
         self.thermalState = thermalState
+        self.forceLocal = forceLocal
     }
 
     /// 路由只看「端侧这次答得靠不靠谱」，不做联网探测。
-    /// 云端连不上由 ChatGenerator 回退本地，避免路由层持有第二份网络状态。
+    /// 云端连不上由 ChatGenerator 回退或报错，避免路由层持有第二份网络状态。
     func route(for request: StreamRequest, confidence: RouteConfidence) -> ChatRoute {
+        // 演示模式：不论置信度多低都留在端侧。
+        // 超纲问题由端侧模型用通用知识作答，比在面试现场弹一行 NSError 好。
+        if forceLocal() {
+            ChatTelemetry.shared.log("[RAG][Route] local: demo mode")
+            return .local
+        }
         switch confidence {
         case .grounded:
             // 题库内高置信命中，端侧直出，延迟最低。
-            return .local
-
+            let state = thermalState()
+            let route: ChatRoute = state == .normal ? .local : .remote
+            ChatTelemetry.shared.log("[RAG][Route] \(route): confidence=grounded, thermalState=\(state)")
+            return route
         case .borderline:
-            // 有资料但依据偏弱：设备正常就让端侧先答，同时由提示词降级；
-            // 只有发烫时才值得付出一次网络往返。
-            guard thermalState() == .normal else { return .remote }
-            return isComplex(request) ? .remote : .local
-
+            // 有资料但依据偏弱；
+            ChatTelemetry.shared.log("[RAG][Route] remote: confidence=borderline")
+            return .remote
         case .outOfDomain:
             // 端侧检索不到任何资料，硬答只能编，直接升云用通用知识回答。
+            ChatTelemetry.shared.log("[RAG][Route] remote: confidence=outOfDomain")
             return .remote
         }
-    }
-
-    private func isComplex(_ request: StreamRequest) -> Bool {
-        guard let prompt = request.messages.last?.content.lowercased() else { return true }
-        let historyLength = request.messages.dropLast().reduce(0) { $0 + $1.content.count }
-        if prompt.count >= 300 || historyLength >= 6_000 || prompt.contains("```") {
-            return true
-        }
-        let complexTerms = [
-            "架构", "重构", "算法", "推导", "证明", "并发", "排查", "优化性能",
-            "分步骤", "多步骤", "复杂", "architecture", "refactor", "debug", "algorithm"
-        ]
-        return complexTerms.contains { prompt.contains($0) }
     }
 }
 

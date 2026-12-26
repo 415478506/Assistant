@@ -11,18 +11,23 @@ nonisolated struct QuestionChatPrompt {
         guard let question = request.messages.last, question.role == .user else {
             throw QuestionChatError.invalidRequest
         }
+
         guard question.content.count <= 2_000 else { throw QuestionChatError.questionTooLong }
 
+        let sourceLimit = 5
+        debugLog("[RAG][PromptBuild] begin: matches=\(matches.count), sourceLimit=\(sourceLimit)")
         var remaining = 3_200
         var sources: [[String: Any]] = []
         var labels: [String] = []
         var citations: [QuestionCitation] = []
 
-        for match in matches.prefix(5) where remaining > 0 {
+        for match in matches.prefix(sourceLimit) where remaining > 0 {
             let item = match.question
             // 题干被截断就整道丢弃：半句题干会被模型当成完整陈述去解释。
             guard let rawAsk = item.ask?.trimmingCharacters(in: .whitespacesAndNewlines),
-                  !rawAsk.isEmpty, rawAsk.count <= remaining else { continue }
+                  !rawAsk.isEmpty, rawAsk.count <= remaining else {
+                continue
+            }
             let ask = rawAsk
             remaining -= ask.count
             let explanation = clip(item.explanation, limit: max(remaining, 0))
@@ -36,8 +41,8 @@ nonisolated struct QuestionChatPrompt {
             ]
             if item.kind == .judgment {
                 switch item.correctLetters {
-                case ["A"]: original["题干判定"] = "该原题陈述成立"
-                case ["B"]: original["题干判定"] = "该原题陈述不成立"
+                case ["A"]: original["题干判定"] = "正确"
+                case ["B"]: original["题干判定"] = "错误"
                 default: break
                 }
             } else if !item.correctAnswerText.isEmpty {
@@ -48,6 +53,7 @@ nonisolated struct QuestionChatPrompt {
 
             var source: [String: Any] = [
                 "编号": "[\(number)]",
+                "题号": String(item.id),
                 "科目": subjectTitle(item.subject),
                 "原题溯源": original,
             ]
@@ -66,7 +72,6 @@ nonisolated struct QuestionChatPrompt {
                 source["图片"] = "原题带图，本资料不含图像，不要描述图形"
             }
             sources.append(source)
-
             let citation = QuestionCitation(number: number, question: item)
             citations.append(citation)
 
@@ -76,7 +81,9 @@ nonisolated struct QuestionChatPrompt {
             labels.append("[\(label)](\(citation.urlString))")
         }
 
-        guard !sources.isEmpty else { throw QuestionChatError.noSources }
+        guard !sources.isEmpty else {
+            throw QuestionChatError.noSources
+        }
         let data = try JSONSerialization.data(withJSONObject: sources, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
         // 原来这里有 6 行 rules，内容与 DrivePrompt.tutor 100% 重复，已合并。
         let systemText = request.messages
@@ -89,12 +96,32 @@ nonisolated struct QuestionChatPrompt {
             role: .system,
             content: systemText.isEmpty ? DrivePrompt.tutor : systemText
         )
+     
         // 一轮完整输入，避免连续 user 消息；不重放旧模型答案，避免把旧拒答当作示例。
+        // 结论前置：把 top1 的答案从 JSON 里提到末尾，摆在问题后面。
+        // 0.6B 从 5 条资料里「自己找答案」时，最省力的续写就是再抄一遍题干
+        // （本轮问题与 source[1] 的题干几乎一字不差，且「爆胎」在上下文里出现十几次）；
+        // 这里改成检索定结论、模型只讲原因，把「找答案」这一步从模型手里拿走。
+        let firstTrace = sources.first?["原题溯源"] as? [String: Any]
+        let conclusion = (firstTrace?["标准答案"] as? String)
+            ?? (firstTrace?["题干判定"] as? String)
+            ?? ""
+        var tail = "\n\n本轮问题：\n" + question.content
+        if !conclusion.isEmpty {
+            tail += "\n\n题库结论：" + conclusion
+        }
+        tail += "\n\n请用一两句话解释原因，让考生能记住："
+
         let input = ChatCompletionMessage(role: .user, content:
             "参考依据（JSON，原题信息仅供溯源）：\n" + String(decoding: data, as: UTF8.self)
-            + "\n\n请回答本轮问题：\n" + question.content)
+            + tail)
         let messages = [instructions, input]
-        guard messages.reduce(0, { $0 + $1.content.count }) <= 6_000 else {
+        let promptChars = messages.reduce(0) { $0 + $1.content.count }
+        debugLog("[RAG][PromptBuild] ready: sources=\(sources.count), citations=\(citations.count), "
+            + "messages=\(messages.count), chars=\(promptChars), conclusionChars=\(conclusion.count)")
+      
+        guard promptChars <= 6_000 else {
+            debugLog("[RAG][PromptBuild] failed: exceeds 6000 chars")
             throw QuestionChatError.questionTooLong
         }
         return Self(request: StreamRequest(messages: messages),

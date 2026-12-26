@@ -26,8 +26,8 @@ nonisolated struct QwenResponseText {
     /// 同一单元至少连续出现五次，且重复段至少 40 个 Unicode scalar 才中断。
     /// 保留长循环保护，同时允许短叠词；纯标点、空白和数字不在此规则内。
     private static func repetition(in text: [Unicode.Scalar]) -> Repetition? {
-        let minimumRepetitions = 5
-        let minimumSpan = 40
+        let minimumRepetitions = 3
+        let minimumSpan = 30
         let maxUnitLength = min(64, text.count / minimumRepetitions)
         guard maxUnitLength > 0 else { return nil }
         for length in 1...maxUnitLength {

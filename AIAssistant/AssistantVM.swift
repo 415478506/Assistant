@@ -12,17 +12,20 @@ class AssistantVM: ObservableObject {
     private var activeMessageID: UUID?
 
     func send(text: String) {
+        // 一轮的边界在这里划：下面的日志（含 ServerManager 里的）都归本轮面板。
+        LocalLog.shared.beginTurn()
+        debugLog("[RAG][Input] raw=\(String(reflecting: text))")
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, !isLoading else { return }
-        debugLog("[User] ----- begin: chars=\(text.count) -----")
-        debugLog(text)
-        debugLog("[User] ----- end -----")
+        debugLog("[RAG][Input] trimmed=\(String(reflecting: text))")
+        guard !text.isEmpty, !isLoading else {
+            debugLog("[RAG][Input] skip: empty=\(text.isEmpty), isLoading=\(isLoading)")
+            return
+        }
 
         let requestHistory = ConversationHistory.completedMessages(from: messages)
         let messagesForRequest = [ChatCompletionMessage(role: .system, content: DrivePrompt.tutor)]
             + requestHistory + [ChatCompletionMessage(role: .user, content: text)]
         let request = StreamRequest(messages: messagesForRequest)
-        debugLog("[Chat] history=\(requestHistory.count)")
 
         messages.append(ChatMessage(role: .user, content: text))
         let reply = ChatMessage(role: .assistant, content: "", status: .streaming)
@@ -81,12 +84,13 @@ class AssistantVM: ObservableObject {
 
     private func finishReply(id: UUID, status: ChatMessageStatus, error: Error? = nil) {
         guard activeMessageID == id else { return }
+        // 原始错误只进日志：界面永远只出现一句中文，不出现 NSError 域和状态码。
+        if let error {
+            debugLog("[Chat][Failure] \(String(reflecting: type(of: error))): \(error)")
+        }
         updateMessage(id: id) {
             $0.status = status
-            if let error {
-                $0.errorType = String(reflecting: type(of: error))
-                $0.errorReason = error.localizedDescription
-            }
+            if let error { $0.errorReason = ChatFailureNotice.message(for: error) }
         }
         activeMessageID = nil
         streamTask = nil

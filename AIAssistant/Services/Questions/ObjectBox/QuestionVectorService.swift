@@ -177,7 +177,7 @@ actor QuestionVectorService {
     }
 
     // MARK: - 检索
-
+    // 术语归一  -> 向量 -> 检索 -->
     func search(_ query: String,
                 subject: Question.Subject? = nil,
                 section: Int? = nil,
@@ -187,25 +187,28 @@ actor QuestionVectorService {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
 
         let query = QueryNormalizer.normalize(trimmed)
-        guard !query.isEmpty, topK > 0 else { return [] }
-        if query != trimmed {
-            debugLog("[Recall] normalized: \(trimmed) -> \(query)")
+        guard !query.isEmpty, topK > 0 else {
+            debugLog("[RAG][Vector] skip: empty query or topK <= 0")
+            return []
         }
         debugLog("[Recall] ----- begin: chars=\(query.count), topK=\(topK), "
             + "subject=\(subject.map { String($0.rawValue) } ?? "-"), "
             + "section=\(section.map(String.init) ?? "-"), "
             + "kind=\(kind.map { String($0.rawValue) } ?? "-") -----")
 
+        let embedStart = Date()
         let preview = try await embedder.embed(query)
         try validate(preview)
+        debugLog("[RAG][Embedding] model=\(preview.modelIdentifier), revision=\(preview.revision), dimensions=\(preview.vector.count), elapsed=\(String(format: "%.3f", Date().timeIntervalSince(embedStart)))s")
 
         guard let first = try store.firstEntry() else {
-            debugLog("[Recall] ----- end: index empty -----")
+            debugLog("[RAG][Index] empty; no nearest search")
             return []
         }
         guard first.modelIdentifier == preview.modelIdentifier,
               first.revision == preview.revision,
               first.algorithm == QuestionEmbeddingText.algorithm else {
+            debugLog("[RAG][Index] incompatible: stored=\(first.modelIdentifier)#\(first.revision)#\(first.algorithm), query=\(preview.modelIdentifier)#\(preview.revision)#\(QuestionEmbeddingText.algorithm)")
             throw QuestionVectorError.indexOutOfDate
         }
 
@@ -213,63 +216,65 @@ actor QuestionVectorService {
         // 不再需要为「一题多片段」放大窗口（旧值 topK*64=512 会捞回上千道题）。
         let candidateCount = RAGConfiguration.candidateCount
         let hits = try store.nearest(to: preview.vector.map(Float.init), limit: candidateCount)
-        debugLog("[Recall] raw hits: " + hits.map {
-                    "\($0.questionID)@\(String(format: "%.4f", $0.distance))"
-                }.joined(separator: ", "))
         
-        debugLog("[Recall] groups=\(hits.count), requested=\(candidateCount)")
-
+        // 20 条挤成一行，在手机日志面板里会折成五行且看不出换了一条：
+        // 按 5 条切组，每组开头带「组号/总数」，折行后仍能对上位置。
+        let perLine = 5
+        var groupStart = 0
+        while groupStart < hits.count {
+            let groupEnd = min(groupStart + perLine, hits.count)
+            let body = hits[groupStart..<groupEnd].map {
+                "\($0.questionID)@\(String(format: "%.4f", $0.distance))"
+            }.joined(separator: ", ")
+            debugLog("[Recall][Nearest] #\(groupStart + 1)-\(groupEnd)/\(hits.count): " + body)
+            groupStart = groupEnd
+        }
+        if hits.isEmpty {
+            debugLog("[Recall][Nearest] #0/0: no raw hits")
+        }
+        
         var picked: [(id: Int64, distance: Double)] = []
         var seen = Set<Int64>()
         for hit in hits {
-            guard let member = Self.pick(Self.parseMembers(hit.members), prefer: section) else { continue }
-            guard seen.insert(member.id).inserted else { continue }
+            let members = Self.parseMembers(hit.members)
+            guard let member = Self.representative(members, prefer: section) else {
+                continue
+            }
+            guard seen.insert(member.id).inserted else {
+                continue
+            }
             picked.append((member.id, hit.distance))
         }
 
         let questions = try database.questions(ids: picked.map(\.id))
+        debugLog("[RAG][database] picked=\(picked.count), loaded=\(questions.count)")
         let distanceByID = Dictionary(picked.map { ($0.id, $0.distance) },
                                       uniquingKeysWith: { first, _ in first })
+        // 数据库按 _id 返回，不是距离序；这里按距离升序重排，
+        // 后续 RecallFilter 依赖「第一条即最相关」这一前提。
         let matches = questions.compactMap { question in
             distanceByID[question.id].map { Match(question: question, distance: $0) }
-        }
+        }.sorted { $0.distance < $1.distance }
 
-        let reranked = RecallRanking.rerank(
-                matches, query: query,
-                distance: { $0.distance },
-                text: { Self.searchableText($0.question) })
-            
-        for item in reranked where item.evidenceBonus > 0 {
-            print("[Recall] evidence id=\(item.element.question.id) "
-                + "distance=\(String(format: "%.4f", item.distance)) "
-                + "bonus=\(String(format: "%.4f", item.evidenceBonus)) "
-                + "adjusted=\(String(format: "%.4f", item.adjustedDistance))")
-        }
-
-        // 阈值过滤必须用 adjustedDistance：rerank 已按证据折扣重排，
-        // 若这里仍用原始距离，会把 rerank 压到后面的高距离噪音重新放回来——
-        // 前 5 名被原始距离砍掉后，它刻意压下去的那条反而浮上来当第 1。
+        // 距离阈值在这里统一生效：nearest 只按 candidateCount 取够数量，
+        // 不管距离多远，超阈值的必须由本层砍掉。
         let filtered = await RecallFilter.apply(
-                to: reranked,
+                to: matches,
                 maxDistance: maxDistance,
-                distance: { $0.adjustedDistance },
-                key: { ranked in
-                    ranked.element.question.ask?
+                distance: { $0.distance },
+                key: { match in
+                    match.question.ask?
                         .components(separatedBy: .whitespacesAndNewlines).joined() ?? ""
                 }
         )
-            
-        print("[Recall] filtered: distanceDropped=\(filtered.droppedByDistance), "
-                + "duplicateDropped=\(filtered.droppedByDuplicate), maxDistance=\(maxDistance)")
-        
-        let limited = await filtered.elements.prefix(topK).map(\.element)
+
+        let limited = await Array(filtered.elements.prefix(topK))
+        debugLog("[RAG][TopK] count=\(limited.count), topK=\(topK)")
         for (rank, match) in limited.enumerated() {
-            let ask = match.question.ask?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            print("[Recall] #\(rank + 1) distance=\(String(format: "%.4f", match.distance)) "
-                    + "id=\(match.question.id) \(String(ask.prefix(30)))")
+            debugLog("[RAG][TopK] #\(rank + 1) id=\(match.question.id), distance=\(String(format: "%.4f", match.distance)), ask=\(String(reflecting: match.question.ask ?? ""))")
         }
-        print("[Recall] ----- end: hits=\(limited.count) -----")
         return limited
+
     }
 
     // MARK: - 分组
@@ -295,10 +300,18 @@ actor QuestionVectorService {
     }
 
     /// 一组地区副本里选唯一代表：指定地区 → 全国卷 → 组内第一条。
-    nonisolated static func pick(_ members: [Member], prefer section: Int?) -> Member? {
-        if let section, let hit = members.first(where: { $0.section == section }) { return hit }
+    nonisolated static func representative(_ members: [Member], prefer section: Int?) -> Member? {
+        // 没识别出地区：不施加约束，保持原行为（首轮自足提问、通用知识问答都走这条）。
+        guard let section else { return members.first }
+
+        // 组内优先本地卷副本。
+        if let hit = members.first(where: { $0.section == section }) { return hit }
+        // 没有本地卷，退到全国卷（prompt 里「没有同地区资料时按全国卷回答」靠这条兑现）。
         if let national = members.first(where: { $0.section == 0 }) { return national }
-        return members.first
+
+        // 组内既无本地卷也无全国卷：这一组对当前问题不可用，丢弃。
+        // 不能拿外地副本兜底——那会让「江苏呢」以 0.1786 的高置信距离答出上海的规定。
+        return nil
     }
 
     // MARK: - 私有
@@ -315,14 +328,6 @@ actor QuestionVectorService {
             }
             offset += questions.count
         }
-    }
-
-    /// 证据词匹配用的全文文本；与测试里的 `RecallBank.searchableText` 保持一致。
-    private static func searchableText(_ question: Question) -> String {
-        [question.ask, question.explanation, question.knowledge,
-         question.optionA, question.optionB, question.optionC, question.optionD]
-            .compactMap { $0 }
-            .joined(separator: " ")
     }
 
     private func validate(_ preview: EmbeddingPreview) throws {

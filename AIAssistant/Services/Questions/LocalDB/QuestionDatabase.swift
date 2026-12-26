@@ -51,7 +51,7 @@ nonisolated final class QuestionDatabase: Sendable {
     func questions(ids: [Int64]) throws -> [Question] {
         guard !ids.isEmpty else { return [] }
         let placeholders = String(repeating: "?,", count: ids.count).dropLast()
-        let sql = "SELECT * FROM \(Self.tableName) WHERE _id IN (\(placeholders)) ORDER BY _id"
+        let sql = "SELECT * FROM \(Self.tableName) WHERE _id IN (\(placeholders))"
         return try dbQueue.read { db in
             try Question.fetchAll(db, sql: sql, arguments: StatementArguments(ids))
         }

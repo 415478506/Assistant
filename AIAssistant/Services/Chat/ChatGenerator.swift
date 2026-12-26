@@ -5,17 +5,21 @@ nonisolated protocol ChatGenerating: Sendable {
     func stream(route: ChatRoute, request: StreamRequest) async -> AsyncThrowingStream<String, Error>
 }
 
-/// 统一接入本地与远程流，并处理本地尚未输出时的回退。
+/// 统一接入本地与远程流；本地尚未输出正文时可回退远程。
+/// 演示模式下关闭回退：没有后端时宁可给一句中文提示，也不去等 30 秒网络超时。
 @available(iOS 27.0, macOS 27.0, *)
 actor ChatGenerator: ChatGenerating {
     private let local: QwenService
     private let remote: RemoteService
-    private let telemetry: any ChatTelemetry
+    private let allowRemoteFallback: @Sendable () -> Bool
+    private let telemetry = ChatTelemetry.shared
 
-    init(local: QwenService, remote: RemoteService, telemetry: any ChatTelemetry) {
+    init(local: QwenService,
+         remote: RemoteService,
+         allowRemoteFallback: @escaping @Sendable () -> Bool = { true }) {
         self.local = local
         self.remote = remote
-        self.telemetry = telemetry
+        self.allowRemoteFallback = allowRemoteFallback
     }
 
     func stream(route: ChatRoute, request: StreamRequest) -> AsyncThrowingStream<String, Error> {
@@ -38,13 +42,18 @@ actor ChatGenerator: ChatGenerating {
         continuation: AsyncThrowingStream<String, Error>.Continuation
     ) async throws {
         try Task.checkCancellation()
-        let emission = EmissionState(startedAt: .now)
+        let emission = EmissionState()
         switch route {
         case .local:
             do {
                 try await streamLocal(request: request, continuation: continuation, emission: emission)
             } catch {
-                try rethrowIfNotRecoverable(error, emission: emission)
+                try rethrowIfCancelled(error)
+                guard !emission.hasEmitted else { throw error }
+                guard allowRemoteFallback() else {
+                    telemetry.log("[ServerManager] 演示模式：本地失败且不回退远程：\(error)")
+                    throw ChatGenerationError.localUnavailable
+                }
                 telemetry.log("[ServerManager] 本地生成失败，转用远程服务：\(error)")
                 try await streamRemote(request: request, continuation: continuation, emission: emission)
             }
@@ -52,37 +61,16 @@ actor ChatGenerator: ChatGenerating {
             do {
                 try await streamRemote(request: request, continuation: continuation, emission: emission)
             } catch {
-                // 云端连不上时不能让用户干等：路由判超纲但网络不可用，回退端侧作答。
-                try rethrowIfNotRecoverable(error, emission: emission)
+                try rethrowIfCancelled(error)
                 telemetry.log("[ServerManager] 远程不可用，回退本地：\(error)")
-                try await streamLocal(request: request, continuation: continuation, emission: emission)
+                throw error
             }
         }
     }
 
-    /// TTFT 从开始生成到首段非空正文；回退时仍从原请求起点计时。
-    private func emit(
-        _ delta: String,
-        from source: ChatRoute,
-        continuation: AsyncThrowingStream<String, Error>.Continuation,
-        emission: EmissionState
-    ) {
-        if emission.mark() {
-            telemetry.log("[TTFT] source=\(source), time=\(milliseconds(since: emission.startedAt))ms")
-        }
-        continuation.yield(delta)
-    }
-
-    private func milliseconds(since start: ContinuousClock.Instant) -> String {
-        let duration = start.duration(to: .now).components
-        let value = Double(duration.seconds) * 1_000 + Double(duration.attoseconds) / 1e15
-        return String(format: "%.0f", value)
-    }
-
-    /// 已经输出过正文就不能换路拼接，否则两种模型的措辞会接在一起；取消一律向上抛。
-    private func rethrowIfNotRecoverable(_ error: Error, emission: EmissionState) throws {
+    /// 取消请求时不切换服务。
+    private func rethrowIfCancelled(_ error: Error) throws {
         if Task.isCancelled || error is CancellationError { throw CancellationError() }
-        guard !emission.hasEmitted else { throw error }
     }
 
     private func streamLocal(
@@ -91,11 +79,14 @@ actor ChatGenerator: ChatGenerating {
         emission: EmissionState
     ) async throws {
         try Task.checkCancellation()
+        telemetry.logPrompt(request)
+        telemetry.log("[RAG][LLM] handoff: route=local, messages=\(request.messages.count)")
         let stream = await local.streamDelta(request: request, maximumResponseTokens: 2048)
         for try await delta in stream {
             try Task.checkCancellation()
             guard !delta.isEmpty else { continue }
-            emit(delta, from: .local, continuation: continuation, emission: emission)
+            emission.hasEmitted = true
+            continuation.yield(delta)
         }
         try Task.checkCancellation()
         if !emission.hasEmitted { throw ChatGenerationError.emptyResponse }
@@ -107,39 +98,66 @@ actor ChatGenerator: ChatGenerating {
         emission: EmissionState
     ) async throws {
         try Task.checkCancellation()
+        telemetry.logPrompt(request)
+        telemetry.log("[RAG][LLM] handoff: route=remote, messages=\(request.messages.count)")
         let stream = await remote.streamChat(request: request)
         for try await payload in stream {
             try Task.checkCancellation()
             let response = await remote.parseDeltaContent(from: payload)
             guard let delta = response?.choices.first?.delta.content, !delta.isEmpty else { continue }
-            emit(delta, from: .remote, continuation: continuation, emission: emission)
+            emission.hasEmitted = true
+            continuation.yield(delta)
         }
         try Task.checkCancellation()
         if !emission.hasEmitted { throw ChatGenerationError.emptyResponse }
     }
 }
 
-/// 一次请求内「是否已经输出过正文」的状态。只在 ChatGenerator 这个 actor 内串行访问。
+/// 记录本次请求是否已输出过正文，避免本地出错后拼接远程正文。
 @available(iOS 27.0, macOS 27.0, *)
 private nonisolated final class EmissionState {
-    let startedAt: ContinuousClock.Instant
-    private(set) var hasEmitted = false
-
-    init(startedAt: ContinuousClock.Instant) {
-        self.startedAt = startedAt
-    }
-
-    /// 只有第一次输出返回 true，保证一轮请求只记录一次 TTFT。
-    func mark() -> Bool {
-        guard !hasEmitted else { return false }
-        hasEmitted = true
-        return true
-    }
+    var hasEmitted = false
 }
 
 @available(iOS 27.0, macOS 27.0, *)
-private enum ChatGenerationError: LocalizedError {
+nonisolated enum ChatGenerationError: LocalizedError {
     case emptyResponse
+    /// 本地失败且明确不允许回退远程（演示模式 / 离线）。
+    case localUnavailable
 
-    var errorDescription: String? { "服务未返回正文" }
+    var errorDescription: String? {
+        switch self {
+        case .emptyResponse: return "服务未返回正文"
+        case .localUnavailable: return "端侧未返回正文，且不允许回退远程"
+        }
+    }
+}
+
+/// 面向用户的一句话失败文案。
+///
+/// 界面只显示这里的一句话；原始错误（NSError 域、状态码、解码细节）只进 debugLog。
+/// 演示现场被问“为什么答不出来”时看日志，屏幕上永远不出现技术栈信息。
+nonisolated enum ChatFailureNotice {
+    static let generic = "回答暂时不可用，请稍后再试。"
+
+    static func message(for error: any Error) -> String {
+        if let error = error as? AIModelError {
+            switch error {
+            case .modelResourceMissing: return "端侧模型资源缺失，暂时无法在本机作答。"
+            case .toolCallingUnavailable: return "当前模型不支持工具调用，暂时无法作答。"
+            case .repetitiveResponse: return "回答被中断，请换个问法再试。"
+            default: return generic
+            }
+        }
+        if let error = error as? ChatGenerationError {
+            switch error {
+            case .localUnavailable: return "端侧暂时无法作答，请稍后再试。"
+            case .emptyResponse: return "没有得到回答，请重新提问。"
+            }
+        }
+        if error is ChatStreamError {
+            return "联网回答暂时不可用，请稍后再试。"
+        }
+        return generic
+    }
 }

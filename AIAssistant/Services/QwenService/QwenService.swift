@@ -10,10 +10,15 @@ import FoundationModels
 
 @available(iOS 27.0, macOS 27.0, *)
 actor QwenService {
+    
+    /// 端侧可用工具。提成 static 常量：路由层要在发起生成之前就判断本轮是否必须调工具，
+    /// 必须和 session 构造读到同一份列表，否则两处判定可能不一致。
+    nonisolated static let availableTools: [any Tool] = [GetQuestionTool()]
+    
     /// 进程内唯一的本地推理实例：模型只加载一次，请求共享同一份 KV 状态。
     nonisolated static let shared = QwenService(
         modelName: "qwen3_0_6b_mixed_4bit_8bit_static",
-        tools: [CurrentTimeTool(), PickQuestionsTool()]
+        tools: availableTools
     )
 
     private let modelName: String
@@ -29,20 +34,31 @@ actor QwenService {
         self.modelName = modelName
         self.tools = tools
     }
+    
+    /// 本轮是否必须调用工具。命中说明这是「第 2 题是什么」「题号 329724」这类
+    /// 确定性请求：句子里没有知识点，向量距离必然超出阈值被判 outOfDomain，
+    /// 若照常路由就会上云，端侧工具一次也不会被调用。
+    nonisolated static func requiresToolCall(for query: String) -> Bool {
+        let required = ToolRequirement.requiresTool(for: query, tools: availableTools)
+        ChatTelemetry.shared.log("[RAG][Tool] requiresToolCall=\(required), query=\(String(reflecting: query))")
+        return required
+    }
 }
 
 // MARK: - 流式响应
 
 @available(iOS 27.0, macOS 27.0, *)
 extension QwenService {
-    func streamDelta(request: StreamRequest, maximumResponseTokens: Int = 2048) -> AsyncThrowingStream<String, Error> {
+    func streamDelta(request: StreamRequest, maximumResponseTokens: Int = 512) -> AsyncThrowingStream<String, Error> {
         // 共享引擎带有可变 KV 状态；新请求先取消并等待上一轮完全退出。
         let previousTask = generationTask
         previousTask?.cancel()
         return AsyncThrowingStream { continuation in
             let task = Task {
                 if let previousTask { await previousTask.value }
-                var emittedCharacters = 0
+                
+                var debugText = ""
+                
                 var responseText = QwenResponseText()
                 do {
                     try Task.checkCancellation()
@@ -54,7 +70,7 @@ extension QwenService {
 
                     try Task.checkCancellation()
                     let options = GenerationOptions(
-                        temperature: 0.6,
+                        temperature: 0.3,
                         maximumResponseTokens: maximumResponseTokens
                     )
                     let responseStart = ContinuousClock.now
@@ -62,23 +78,16 @@ extension QwenService {
                         try Task.checkCancellation()
                         if let delta = try responseText.append(snapshot: snapshot.content) {
                             continuation.yield(delta)
-                            emittedCharacters += delta.count
+                            debugText += delta
                         }
                     }
 
-                    debugLog("[Qwen] response completed: \(emittedCharacters) chars, \(elapsedSeconds(since: responseStart))s")
+                    debugLog("[Qwen] response completed: \(debugText), \(elapsedSeconds(since: responseStart))s")
                     continuation.finish()
                 } catch {
-
                     if Task.isCancelled {
-                        debugLog("[Qwen] response cancelled: \(emittedCharacters) chars")
                         continuation.finish()
                     } else {
-                        if let repetition = responseText.detectedRepetition {
-                            debugLog("[Qwen] repetitive suffix: unitScalars=\(repetition.unitScalarCount), "
-                                + "repetitions=\(repetition.repetitions), "
-                                + "repeatedScalars=\(repetition.repeatedScalarCount), emittedCharacters=\(emittedCharacters)")
-                        }
                         debugLog("[Qwen] response failed: \(errorSummary(error))")
                         continuation.finish(throwing: error)
                     }
@@ -165,11 +174,11 @@ extension QwenService {
 
 @available(iOS 27.0, macOS 27.0, *)
 extension QwenService {
+    
     private func makeSession(request: StreamRequest) async throws -> LanguageModelSession {
         try Task.checkCancellation()
-        let activeTools = ToolRequirement.requiredTools(
-            for: request.messages.last?.content ?? "", tools: tools
-        )
+        let query = request.messages.last?.content ?? ""
+        let activeTools = ToolRequirement.requiredTools(for: query, tools: tools)
         let transcript = makeTranscript(request: request, tools: activeTools)
         let localModel = try await loadCoreAIModel()
         let supportsTools = localModel.capabilities.contains(.toolCalling)
@@ -194,10 +203,13 @@ extension QwenService {
         let required = ToolRequirement.requiresTool(
             for: request.messages.last?.content ?? "", tools: tools
         )
+        
         let mode = tools.isEmpty ? "disallowed"
-            : (required ? (tools.count == 1 ? "required→disallowed" : "required→allowed") : "allowed")
-        debugLog("[Qwen] request: messages=\(request.messages.count), tools=\(tools.count), "
-            + "toolNames=\(tools.map { $0.name }), toolMode=\(mode)")
+                    : (required ? (tools.count == 1 ? "required→disallowed" : "required→allowed") : "allowed")
+                
+        debugLog("[Qwen] request: messages=\(request.messages.count), toolNames=\(tools.map { $0.name }), "
+                    + "toolMode=\(mode), requiresTool=\(required)")
+        
         return LanguageModelSession(profile: QwenToolProfile(
             model: model, tools: tools, instructions: instructions.joined(separator: "\n"), requiresTool: required
         ), history: history)
@@ -263,4 +275,5 @@ private extension QwenService {
         }
         return descriptions.joined(separator: " → ")
     }
+    
 }

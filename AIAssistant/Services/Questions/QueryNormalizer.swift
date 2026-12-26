@@ -7,12 +7,10 @@ nonisolated struct QueryNormalizer {
     private static let synonymMap: [String: String] = [
         "左拐": "左转",
         "右拐": "右转",
-        "靠边": "靠边停车",
         "刹车": "制动",
         "踩刹车": "制动",
         "鸣笛": "鸣喇叭",
         "双闪": "危险报警闪光灯",
-        "变道": "变更车道",
         "调头": "掉头",
     ]
 
@@ -24,6 +22,7 @@ nonisolated struct QueryNormalizer {
             guard let standard = synonymMap[phrase] else { continue }
             result = result.replacingOccurrences(of: phrase, with: standard)
         }
+        debugLog("[RAG][术语归一] input=\(String(reflecting: input)), output=\(String(reflecting: result)), changed=\(result != input)")
         return result
     }
 }

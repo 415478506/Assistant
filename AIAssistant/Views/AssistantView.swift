@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import MarkdownUI
 
@@ -5,6 +6,10 @@ struct AssistantView: View {
     @ObservedObject var vm: AssistantVM
     @State private var inputText = ""
     @State private var selectedQuestion: Question?
+    /// 演示开关的界面镜像；真实判定仍在 DemoMode，长按问候语切换。
+    @State private var demoMode = DemoMode.forceLocal
+    /// 本次问答的链路日志面板。
+    @State private var showsLog = false
     @FocusState private var isInputFocused: Bool
     private let bottomAnchor = "chat-bottom"
 
@@ -41,20 +46,28 @@ struct AssistantView: View {
 
     private var greeting: some View {
         HStack(spacing: 14) {
-            Image(systemName: "steeringwheel")
-                .font(.system(size: 24, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 58, height: 58)
-                .background(
-                    Circle().fill(
-                        LinearGradient(
-                            colors: [accent, Color(red: 0.36, green: 0.84, blue: 0.79)],
-                            startPoint: .topLeading, endPoint: .bottomTrailing
+            // 点图标看本次问答的链路日志；长按整块切换演示模式。
+            Button {
+                isInputFocused = false
+                showsLog = true
+            } label: {
+                Image(systemName: "steeringwheel")
+                    .font(.system(size: 24, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 58, height: 58)
+                    .background(
+                        Circle().fill(
+                            LinearGradient(
+                                colors: [accent, Color(red: 0.36, green: 0.84, blue: 0.79)],
+                                startPoint: .topLeading, endPoint: .bottomTrailing
+                            )
                         )
                     )
-                )
-                .overlay(Circle().stroke(.white.opacity(0.14), lineWidth: 1))
-                .shadow(color: accent.opacity(0.45), radius: 16)
+                    .overlay(Circle().stroke(.white.opacity(0.14), lineWidth: 1))
+                    .shadow(color: accent.opacity(0.45), radius: 16)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("查看本次链路日志")
 
             VStack(alignment: .leading, spacing: 5) {
                 Text("你好，我是驾考 AI 辅导助手")
@@ -67,15 +80,22 @@ struct AssistantView: View {
                         .foregroundStyle(accent)
                         .transition(.opacity)
                 } else {
-                    Text("今天想练习哪一部分？")
+                    Text(demoMode ? "端侧演示模式 · 全部本地作答" : "今天想练习哪一部分？")
                         .font(.system(size: 15))
-                        .foregroundStyle(.white.opacity(0.55))
+                        .foregroundStyle(demoMode ? accent : .white.opacity(0.55))
                         .transition(.opacity)
                 }
             }
             .animation(.easeInOut(duration: 0.22), value: vm.isLoading)
         }
         .padding(.bottom, 8)
+        // 长按标题切换演示模式：没有设置页，也不为它单开入口。
+        .onLongPressGesture {
+            demoMode.toggle()
+            DemoMode.forceLocal = demoMode
+        }
+        // 日志面板挂在这里而不是根视图：根上已经有一个题目卡 sheet。
+        .sheet(isPresented: $showsLog) { LogSheet() }
     }
 
     // MARK: - 会话
@@ -151,14 +171,13 @@ struct AssistantView: View {
                         .foregroundStyle(.secondary)
                         .fixedSize()
                 } else if message.status == .failed {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("\(message.errorType ?? "错误")：\(message.errorReason ?? "未知原因")")
-                            .font(.caption)
-                            .foregroundStyle(.red)
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 9)
-                    .background(.red.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+                    Label(message.errorReason ?? ChatFailureNotice.generic,
+                          systemImage: "exclamationmark.circle")
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 9)
+                        .background(.red.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
                 }
             }
             .frame(
@@ -268,10 +287,10 @@ struct AssistantView: View {
                     selectedQuestion = citation.question
                 } label: {
                     HStack(alignment: .top, spacing: 8) {
-                        Text("[\(citation.number)]")
-                            .foregroundStyle(accent)
+                        Text("\(citation.number)、")
+                            .foregroundStyle(.white)
                         Text(citation.question.ask ?? "查看原题")
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.gray)
                             .lineLimit(2)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Image(systemName: "chevron.right")
@@ -404,4 +423,3 @@ private struct TypingIndicator: View {
         }
     }
 }
-

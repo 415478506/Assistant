@@ -1,14 +1,12 @@
 import Foundation
 
-@available(iOS 27.0, macOS 27.0, *)
-nonisolated protocol ChatTelemetry: Sendable {
-    func log(_ message: @autoclosure () -> String)
-    func logPrompt(_ request: StreamRequest)
-}
-
 /// 日志在 Release 中不输出，消息插值也不求值。
 @available(iOS 27.0, macOS 27.0, *)
-nonisolated struct DebugChatTelemetry: ChatTelemetry {
+nonisolated final class ChatTelemetry: Sendable {
+    static let shared = ChatTelemetry()
+
+    private init() {}
+
     func log(_ message: @autoclosure () -> String) {
         #if DEBUG
         debugLog(message())

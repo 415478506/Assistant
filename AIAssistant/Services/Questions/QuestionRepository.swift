@@ -75,12 +75,17 @@ nonisolated final class QuestionRepository: Sendable {
     func search(_ query: String,
                 subject: Question.Subject? = nil,
                 kind: Question.Kind? = nil,
+                resolvedSection: Int? = nil,
                 topK: Int = RAGConfiguration.topK,
                 maxDistance: Double = RAGConfiguration.maxDistance) async throws -> [Match] {
-        let sections = (try? database.sections()) ?? []
-        let section = SectionMatcher.resolve(query, sections: sections)
-        let result = try await vectors.search(query, subject: subject, section: section, kind: kind,
-                                                      topK: topK, maxDistance: maxDistance)
+        let result = try await vectors.search(
+            query,
+            subject: subject,
+            section: resolvedSection,
+            kind: kind,
+            topK: topK,
+            maxDistance: maxDistance
+        )
         await RecallLog.append(query: query, matches: result)
         return result
     }

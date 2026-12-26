@@ -8,8 +8,6 @@ enum RecallFilter {
         let elements: [Element]
         let droppedByDistance: Int
         let droppedByDuplicate: Int
-        /// 因距离被砍的候选里，距离最近的那条的数值；nil = 没有因距离被砍。
-        let nearestDroppedDistance: Double?
     }
 
     static func apply<Element>(to elements: [Element],
@@ -41,9 +39,9 @@ enum RecallFilter {
             kept.append(element)
         }
 
+        debugLog("[RAG][Filter] input=\(elements.count), kept=\(kept.count), distanceDropped=\(droppedByDistance), duplicateAskDropped=\(droppedByDuplicate), maxDistance=\(maxDistance)")
         return Outcome(elements: kept,
                        droppedByDistance: droppedByDistance,
-                       droppedByDuplicate: droppedByDuplicate,
-                       nearestDroppedDistance: nearestDropped)
+                       droppedByDuplicate: droppedByDuplicate)
     }
 }

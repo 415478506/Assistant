@@ -17,7 +17,7 @@ nonisolated enum RecallRanking {
     }
 
     /// 距离折扣上限（余弦距离尺度）。过大容易把不相关题拉进候选。
-    static let bonusCap = 0.16
+    static let bonusCap = 0.0
 
     /// 按证据词命中重排；输入需已按 questionID 聚合为每题一条。
     /// `contextPenalty` 返回正值表示压低该条（如跨省噪音、图题），负值表示提权。
