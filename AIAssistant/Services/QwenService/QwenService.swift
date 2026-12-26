@@ -13,7 +13,11 @@ actor QwenService {
     
     /// 端侧可用工具。提成 static 常量：路由层要在发起生成之前就判断本轮是否必须调工具，
     /// 必须和 session 构造读到同一份列表，否则两处判定可能不一致。
-    nonisolated static let availableTools: [any Tool] = [GetQuestionTool()]
+    ///
+    /// 这里只放 `search_questions`：它是唯一一个「工具名和参数都由模型生成」的工具。
+    /// `get_question` 故意不在列表里 —— 题号能用正则从原话抽出来，代码直答更稳，
+    /// 0.6B 转述题库原文会套判断题模板并编造引用编号。
+    nonisolated static let availableTools: [any Tool] = [SearchQuestionsTool()]
     
     /// 进程内唯一的本地推理实例：模型只加载一次，请求共享同一份 KV 状态。
     nonisolated static let shared = QwenService(
@@ -35,9 +39,9 @@ actor QwenService {
         self.tools = tools
     }
     
-    /// 本轮是否必须调用工具。命中说明这是「第 2 题是什么」「题号 329724」这类
-    /// 确定性请求：句子里没有知识点，向量距离必然超出阈值被判 outOfDomain，
-    /// 若照常路由就会上云，端侧工具一次也不会被调用。
+    /// 本轮是否必须调用工具。命中说明这是「帮我找几道关于爆胎的题」这类条件找题的请求：
+    /// 句子里只有主题词和筛选条件，没有可检索的完整问句形态，模型必须先调
+    /// `search_questions` 把条件填成参数，再由代码查库 —— 工具一次都不会被「猜」掉。
     nonisolated static func requiresToolCall(for query: String) -> Bool {
         let required = ToolRequirement.requiresTool(for: query, tools: availableTools)
         ChatTelemetry.shared.log("[RAG][Tool] requiresToolCall=\(required), query=\(String(reflecting: query))")

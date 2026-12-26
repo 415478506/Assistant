@@ -14,9 +14,7 @@ class AssistantVM: ObservableObject {
     func send(text: String) {
         // 一轮的边界在这里划：下面的日志（含 ServerManager 里的）都归本轮面板。
         LocalLog.shared.beginTurn()
-        debugLog("[RAG][Input] raw=\(String(reflecting: text))")
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        debugLog("[RAG][Input] trimmed=\(String(reflecting: text))")
         guard !text.isEmpty, !isLoading else {
             debugLog("[RAG][Input] skip: empty=\(text.isEmpty), isLoading=\(isLoading)")
             return

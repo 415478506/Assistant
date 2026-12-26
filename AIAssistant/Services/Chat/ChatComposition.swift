@@ -4,11 +4,14 @@ import Foundation
 @available(iOS 27.0, macOS 27.0, *)
 extension ServerManager {
     nonisolated static func live() -> ServerManager {
+        let repositoryFactory: @Sendable () async throws -> QuestionRepository = {
+            try await MainActor.run { try QuestionRepository.shared() }
+        }
         return ServerManager(
             router: ChatRouter(),
             retriever: QuestionRetriever(
                 isPrewarmed: { await QwenService.shared.isPrewarmed() },
-                repositoryFactory: { try await MainActor.run { try QuestionRepository.shared() } }
+                repositoryFactory: repositoryFactory
             ),
             promptBuilder: ChatPromptBuilder(),
             generator: ChatGenerator(

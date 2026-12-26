@@ -127,4 +127,12 @@ nonisolated extension StreamRequest {
         messages.insert(.init(role: .system, content: hint), at: index.map { $0 + 1 } ?? 0)
         return StreamRequest(messages: messages)
     }
+
+    /// 换掉系统指令，用于工具路径：场景专用指令与通用助教指令并存时，
+    /// 小模型只会执行靠前那份，规则互相打架。历史消息全部保留。
+    func replacingSystemPrompt(_ prompt: String) -> StreamRequest {
+        var messages = self.messages.filter { $0.role != .system }
+        messages.insert(.init(role: .system, content: prompt), at: 0)
+        return StreamRequest(messages: messages)
+    }
 }

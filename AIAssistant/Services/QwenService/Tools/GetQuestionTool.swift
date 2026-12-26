@@ -7,57 +7,10 @@ import FoundationModels
 /// 「第 2 道详细讲讲」。这句话没有地区也没有知识主题，走向量检索只能靠猜，
 /// 猜中哪一条全看最近邻排序。按题号直查是确定性的。
 @available(iOS 27.0, macOS 27.0, *)
-nonisolated struct GetQuestionTool: Tool {
-    let name = "get_question"
-    let description = "按题号取一道题的完整内容：题干、选项、标准答案、解析和知识点。"
-        + "用户要求详细讲某一道题，或自己说出题号时调用。"
-        + "拿到结果后先复述题干原文，再按用户实际问的回答；用户没问对错就不要说「正确」「错误」。"
-    
+nonisolated struct GetQuestionTool {
+   
     private static let database: QuestionDatabase? = try? QuestionDatabase.bundled()
-    
-    @Generable
-    struct Arguments {
-        @Guide(description: "题库题号，六位左右的纯数字，必须从参考资料 JSON 的「题号」字段原样复制；用户自己报出题号时用用户给的数字。不要填「第几道」里的那个序号")
-        var questionID: String
-    }
 
-    func call(arguments: Arguments) async throws -> String {
-        try Task.checkCancellation()
-        debugLog("[Tool] get_question invoked: raw=\"\(arguments.questionID)\"")
-        guard let id = Self.parseID(arguments.questionID) else {
-            return "没有解析出题号。请从参考资料 JSON 的「题号」字段原样复制纯数字，例如 329724。"
-        }
-        // 题库最小题号是 1137，而引用编号是 1~5。低于 1000 的输入不可能是题号，
-        // 只可能是模型把「第几道」的序号抄了进来，直接挡掉让它重新取。
-        guard id >= 1_000 else {
-            return "没找到对应的题号"
-        }
-        debugLog("[Tool] get_question started: id=\(id)")
-
-        guard let database = Self.database else {
-            return "题库没能打开，暂时无法按题号查询。"
-        }
-        
-        guard let question = try database.question(id: id) else {
-            return "题库没能打开，暂时无法按题号查询。"
-        }
-        return Self.render(question)
-    }
-
-    /// 模型可能把「第 245 题」「题号：329724」整句塞进来，只取开头那段连续数字。
-    private static func parseID(_ text: String) -> Int64? {
-        var digits = ""
-        for character in text {
-            if character.isNumber {
-                digits.append(character)
-            } else if !digits.isEmpty {
-                break
-            }
-        }
-        guard let value = Int64(digits), value > 0 else { return nil }
-        return value
-    }
-    
     /// 题号查询的答案完全确定：题型、题干、答案、解析都在库里，没有需要模型生成的成分。
     /// 直接从用户原话抽题号并查库，绕开模型——0.6B 转述题库原文会套
     /// 「结论：正确 / 理由：…」的判断题模板，还会编造引用编号。
@@ -101,8 +54,6 @@ nonisolated struct GetQuestionTool: Tool {
         return blocks.joined(separator: "\n\n")
     }
 
-
-
     private static func subjectTitle(_ subject: Question.Subject?) -> String {
         switch subject {
         case .one: "科目一"
@@ -122,13 +73,14 @@ nonisolated struct GetQuestionTool: Tool {
 }
 
 @available(iOS 27.0, macOS 27.0, *)
-extension GetQuestionTool: ToolInvocationPolicy {
+extension GetQuestionTool {
+    
     /// 只在用户明确点名某一道题时触发。
     /// 落空不主动兜底：普通答疑仍然走向量检索，工具只负责「第几道」和「题号」这两种确定性请求。
     nonisolated func requiresInvocation(for prompt: String) -> Bool {
         // 和 pick_questions 一样只判用户原话，并且先去空白：
         // 用户实际会打成「第 2 题」，带空格的正则匹配不上。
-        let text = userFacingQuestion(prompt).filter { !$0.isWhitespace }
+        let text = ToolRequirement.userFacingQuestion(prompt).filter { !$0.isWhitespace }
         guard !text.isEmpty else { return false }
         // 「第2道」「第2题」「第3条」「第十题」。range(of:) 默认是字面量搜索，
         // 不显式给 .regularExpression 的话这段正则永远匹配不到——
@@ -141,15 +93,5 @@ extension GetQuestionTool: ToolInvocationPolicy {
         // 用户自己报出的六位题号；同样必须显式 .regularExpression
         if text.range(of: "[0-9]{6}", options: .regularExpression) != nil { return true }
         return false
-    }
-
-    /// 题库路径的 prompt 形如「参考依据：{JSON} \n\n 请回答本轮问题：\n用户原话」，
-    /// 只取最后那句，避免 JSON 里的「题干」「编号」把判定带偏。
-    private nonisolated func userFacingQuestion(_ prompt: String) -> String {
-        let marker = "本轮问题："
-        guard let range = prompt.range(of: marker, options: .backwards) else {
-            return prompt.trimmingCharacters(in: .whitespacesAndNewlines)
-        }
-        return prompt[range.upperBound...].trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }

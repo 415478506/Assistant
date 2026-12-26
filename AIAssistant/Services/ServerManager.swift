@@ -4,10 +4,16 @@ import Foundation
 @available(iOS 27.0, macOS 27.0, *)
 actor ServerManager {
     private let router: any ChatRouting
+    private let statistics: any ChatStatisticsAnswering
     private let retriever: any ChatRetrieving
     private let promptBuilder: any ChatPromptBuilding
     private let generator: any ChatGenerating
     private let telemetry = ChatTelemetry.shared
+
+    /// 题库没有对应原题时的统一说法。端侧不许凭常识编答案：
+    /// 编出来的内容没有可溯源的条目，演示时经不起追问。
+    private static let outOfDomainNotice =
+        "题库里没有和这个问题对应的原题，我不替它编一个答案。可以换个问法，或者直接报题号，我把原题和解析调出来。"
 
     /// 上一条回答里发出的引用，供「解释第一题」这类追问定位。
     /// 这类问句里的「第一题」不是题库题号，而是上文 [1]。
@@ -15,11 +21,13 @@ actor ServerManager {
 
     init(
         router: any ChatRouting,
+        statistics: any ChatStatisticsAnswering = QuestionBankStatistics(),
         retriever: any ChatRetrieving,
         promptBuilder: any ChatPromptBuilding,
         generator: any ChatGenerating
     ) {
         self.router = router
+        self.statistics = statistics
         self.retriever = retriever
         self.promptBuilder = promptBuilder
         self.generator = generator
@@ -48,23 +56,17 @@ actor ServerManager {
         guard request.messages.last?.role == .user else { throw AIModelError.invalidMessages }
 
         let query = request.messages.last?.content ?? ""
-        telemetry.log("[RAG][Input] raw=\(String(reflecting: query))")
-        telemetry.log("[RAG][Input] trimmed=\(String(reflecting: query.trimmingCharacters(in: .whitespacesAndNewlines)))")
 
         // 题库统计类提问（「江苏省科目一有多少条」）走 SQL 聚合直出，不进检索也不进模型。
-        // 地区只存在于 section 列，题干里没有省名，检索只能召回到噪音；
-        // 而数字一旦交给模型就是编的，所以文案由代码拼好直接输出。
-        // 这条分支的日志全部记在 questionBankAnswer 内部，这里只负责用它的结果。
-        if let statAnswer = await retriever.questionBankAnswer(for: request) {
+        if let statAnswer = await statistics.answer(for: request) {
             continuation.yield(.text(statAnswer))
             return
         }
 
-        // 题号 / 引用类请求：答案在库里是确定的，不进检索、也不进模型。
+        // 第一类工具请求：题号 / 引用。答案在库里是确定的，代码直答，不进检索也不进模型。
         // 之前是「先检索再判工具」，检索把一道不相干的题塞进 prompt，
         // 模型就照着资料里的「题号」去调工具（实测问引用 [1] 浙江摩托车，答成重庆自行车题）。
-        let toolRequired = QwenService.requiresToolCall(for: query)
-        if toolRequired {
+        if GetQuestionTool().requiresInvocation(for: query) {
             if let id = citedQuestionID(for: query),
                let answer = try? await GetQuestionTool.directAnswer(for: "题号 \(id)") {
                 telemetry.log("[RAG][Citation] explain: id=\(id)")
@@ -77,6 +79,17 @@ actor ServerManager {
                 return
             }
             telemetry.log("[RAG][Tool] requiresToolCall=true, query=\(String(reflecting: query)), no id in turn")
+        }
+
+        // 第二类工具请求：条件找题（「帮我找几道关于爆胎的题」「科一里超速的有哪些」）。
+        // 与第一类的区别就在参数：题号能用正则抽，主题 / 地区 / 科目只能由模型读原话填，
+        // 所以这一轮必须把请求交给模型去调 search_questions，代码不替它猜。
+        // 同样不检索：向量资料会把模型带成照着资料里的题号调工具。
+        let toolRequired = QwenService.requiresToolCall(for: query)
+        if toolRequired {
+            // 工具里只有模型填的参数，校验和兜底需要第二份参照：本轮原话。
+            SearchQuestionsTool.currentQuestion = query
+            telemetry.log("[RAG][Tool] turn=search_questions, args come from model, retrieve skipped")
         }
 
         let ordinaryRequest = promptBuilder.ordinaryRequest(for: request)
@@ -118,6 +131,12 @@ actor ServerManager {
 
         // 依据偏弱但仍在端侧作答时，明确告诉模型别硬套题库编号。
         var modelRequest = baseRequest
+        if toolRequired {
+            // 工具路径换掉通用助教指令（不等同于叠加）：tutor 限 60 字、不许列条目，
+            // 与「把命中的几道题逐条列出来」直接冲突，两份并存时模型只执行靠前那份。
+            modelRequest = baseRequest.replacingSystemPrompt(DrivePrompt.search)
+            telemetry.log("[RAG][Tool] prompt=DrivePrompt.search")
+        }
         if confidence == .borderline, route == .local {
             modelRequest = baseRequest.appendingSystemHint(
                 "本次检索到的题库资料与问题的相关性可能较低。若无法据此回答，"
@@ -126,7 +145,6 @@ actor ServerManager {
         }
 
         telemetry.log("[RAG][Route] route=\(route), toolRequired=\(toolRequired), confidence=\(confidence), bestDistance=\(retrieval?.matches.first.map { String(format: "%.4f", $0.distance) } ?? "-"), highConfidenceDistance=\(RAGConfiguration.highConfidenceDistance)")
-        telemetry.logPrompt(modelRequest)
 
         if let groundedPrompt, useGrounding {
             // 记下来，下一轮「解释第一题」要知道 [1] 是哪道题。
@@ -136,7 +154,14 @@ actor ServerManager {
         } else {
             telemetry.log("[RAG][Citations] none")
         }
-        telemetry.log("[RAG][LLM] handoff: route=\(route), messages=\(modelRequest.messages.count)")
+
+        // 超纲时端侧不裸答：资料一条都没过阈值，模型只能凭通用常识生成，
+        // 这种答案在题库里找不到条目，无法溯源（实测「左拐开什么灯」被直接答了一句）。
+        if route == .local, confidence == .outOfDomain {
+            telemetry.log("[RAG][LLM] skip: outOfDomain on device, no grounded sources")
+            continuation.yield(.text(Self.outOfDomainNotice))
+            return
+        }
 
         let stream = await generator.stream(route: route, request: modelRequest)
         for try await delta in stream {
