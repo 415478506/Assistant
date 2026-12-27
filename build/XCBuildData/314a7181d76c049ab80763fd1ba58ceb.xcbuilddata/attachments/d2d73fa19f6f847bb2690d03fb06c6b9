@@ -1,4 +1,0 @@
-module CoreAILanguageModels {
-header "CoreAILanguageModels-Swift.h"
-export *
-}
