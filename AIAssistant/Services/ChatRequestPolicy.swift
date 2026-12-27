@@ -41,7 +41,6 @@ nonisolated enum ChatRequestPolicy {
     static func modelRequest(for request: StreamRequest) -> StreamRequest {
         guard let current = request.messages.last, current.role == .user else { return request }
         guard isSmallTalk(current.content) else {
-            ChatTelemetry.shared.log("[RAG][Policy] 寒暄 false")
             return request
         }
      
@@ -51,7 +50,6 @@ nonisolated enum ChatRequestPolicy {
                 "你是小智驾（DriveBuddy），中文驾考助教。用户正在日常交流，请用一句简短自然的中文回应，不展开驾考知识，不使用标题、列表或引用编号。"),
             current,
         ])
-        ChatTelemetry.shared.log("[RAG][Policy] 寒暄 true \(streamRequest.messages.count)")
         return streamRequest
     }
 

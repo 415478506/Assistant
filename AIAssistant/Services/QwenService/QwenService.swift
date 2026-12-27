@@ -44,7 +44,6 @@ actor QwenService {
     /// `search_questions` 把条件填成参数，再由代码查库 —— 工具一次都不会被「猜」掉。
     nonisolated static func requiresToolCall(for query: String) -> Bool {
         let required = ToolRequirement.requiresTool(for: query, tools: availableTools)
-        ChatTelemetry.shared.log("[RAG][Tool] requiresToolCall=\(required), query=\(String(reflecting: query))")
         return required
     }
 }
@@ -74,7 +73,7 @@ extension QwenService {
 
                     try Task.checkCancellation()
                     let options = GenerationOptions(
-                        temperature: 0.3,
+                        temperature: 0.5,
                         maximumResponseTokens: maximumResponseTokens
                     )
                     let responseStart = ContinuousClock.now
@@ -174,25 +173,65 @@ extension QwenService {
     }
 }
 
+// MARK: - 工具参数抽取
+
+@available(iOS 27.0, macOS 27.0, *)
+extension QwenService {
+    /// 只产出一次工具调用，不生成正文。
+    ///
+    /// 这是本工程里 Function Calling 的全部形态：模型只负责把自然语言映射成
+    /// schema 约束下的参数；工具执行和正文都由代码完成。工具轮因此完全不进会话的
+    /// 生成循环 —— 也就没有「工具执行完再生成一次」这一环。
+    func selectTool(request: StreamRequest) async throws -> ToolSelection? {
+        try Task.checkCancellation()
+        let activeTools = ToolRequirement.requiredTools(
+            for: request.messages.last?.content ?? "", tools: tools)
+        guard !activeTools.isEmpty else { return nil }
+
+        let schema = try QwenToolCallSchema.make(tools: activeTools)
+        let localModel = try await loadCoreAIModel()
+        let session = makeSession(model: localModel,
+                                  transcript: makeTranscript(request: request, dropLast: false),
+                                  request: request)
+        let started = ContinuousClock.now
+        let selection = try await session.respond(
+            to: "根据最后一个用户问题，从以下工具选择一个，依据工具说明生成符合 schema 的参数。\n"
+                + activeTools.map { "\($0.name)：\($0.description)" }.joined(separator: "\n"),
+            schema: schema,
+            options: GenerationOptions(temperature: 0.5, maximumResponseTokens: 256,
+                                       toolCallingMode: .disallowed),
+            // Qwen 模板要靠 prompt 里的 schema 才知道该输出什么结构；
+            // 思考必须关掉，否则 JSON 前面会先吐一段思考文本，结构化解码直接失败。
+            contextOptions: ContextOptions(includeSchemaInPrompt: true, reasoningLevel: .custom("none"))
+        )
+        try Task.checkCancellation()
+        let name = try selection.content.value(String.self, forProperty: "name")
+        guard activeTools.contains(where: { $0.name == name }) else {
+            throw ToolSelectionError.unknownTool(name)
+        }
+        let arguments = try selection.content.value(GeneratedContent.self, forProperty: "arguments")
+        debugLog("[Tool] select: name=\(name), args=\(arguments.jsonString), "
+            + "elapsed=\(elapsedSeconds(since: started))s")
+        return ToolSelection(name: name, argumentsJSON: arguments.jsonString)
+    }
+}
+
 // MARK: - 会话与历史消息
 
 @available(iOS 27.0, macOS 27.0, *)
 extension QwenService {
-    
+
     private func makeSession(request: StreamRequest) async throws -> LanguageModelSession {
         try Task.checkCancellation()
-        let query = request.messages.last?.content ?? ""
-        let activeTools = ToolRequirement.requiredTools(for: query, tools: tools)
-        let transcript = makeTranscript(request: request, tools: activeTools)
         let localModel = try await loadCoreAIModel()
-        let supportsTools = localModel.capabilities.contains(.toolCalling)
-        guard activeTools.isEmpty || supportsTools else { throw AIModelError.toolCallingUnavailable }
-        return makeToolSession(model: QwenLanguageModel(base: localModel), transcript: transcript,
-                               request: request, tools: activeTools)
+        return makeSession(model: localModel,
+                           transcript: makeTranscript(request: request, dropLast: true),
+                           request: request)
     }
 
-    private func makeToolSession<M: LanguageModel>(model: M, transcript: Transcript,
-                                                  request: StreamRequest, tools: [any Tool]) -> LanguageModelSession {
+    /// 会话里不再挂工具：工具轮走 `selectTool`，普通问答本来也不需要工具定义。
+    private func makeSession<M: LanguageModel>(model: M, transcript: Transcript,
+                                              request: StreamRequest) -> LanguageModelSession {
         var instructions: [String] = []
         let history = transcript.filter { entry in
             if case .instructions(let value) = entry {
@@ -204,24 +243,19 @@ extension QwenService {
             }
             return true
         }
-        let required = ToolRequirement.requiresTool(
-            for: request.messages.last?.content ?? "", tools: tools
-        )
-        
-        let mode = tools.isEmpty ? "disallowed"
-                    : (required ? (tools.count == 1 ? "required→disallowed" : "required→allowed") : "allowed")
-                
-        debugLog("[Qwen] request: messages=\(request.messages.count), toolNames=\(tools.map { $0.name }), "
-                    + "toolMode=\(mode), requiresTool=\(required)")
-        
+        debugLog("[Qwen] request: messages=\(request.messages.count)")
         return LanguageModelSession(profile: QwenToolProfile(
-            model: model, tools: tools, instructions: instructions.joined(separator: "\n"), requiresTool: required
+            model: model, instructions: instructions.joined(separator: "\n")
         ), history: history)
     }
 
-    private func makeTranscript(request: StreamRequest, tools: [any Tool]) -> Transcript {
+    /// `dropLast`：普通问答时最后一条用户消息要作为 `respond(to:)` 的输入单独传，
+    /// 不能再进 history，否则同一句话既在历史里又在输入里。
+    /// 参数抽取时反过来 —— 用户原话必须留在历史里，`respond` 传的是抽取指令。
+    private func makeTranscript(request: StreamRequest, dropLast: Bool) -> Transcript {
         var entries: [Transcript.Entry] = []
-        for message in request.messages.dropLast() {
+        let messages = dropLast ? Array(request.messages.dropLast()) : request.messages
+        for message in messages {
             let segments: [Transcript.Segment] = [.text(.init(content: message.content))]
             switch message.role {
             case .system:
@@ -230,22 +264,6 @@ extension QwenService {
                 entries.append(.prompt(.init(segments: segments)))
             case .assistant:
                 entries.append(.response(.init(assetIDs: [], segments: segments)))
-            }
-        }
-        if !tools.isEmpty {
-            let toolInstructions: Transcript.Segment = .text(.init(content:
-                "实时信息和业务数据先调用工具，按结果回答；失败如实说明，不编造。普通对话直接回答。"
-            ))
-            if case .instructions = entries.first {
-                // 合并到同一条系统消息中，避免模型模板覆盖工具定义。
-                if case .instructions(let instructions) = entries.removeFirst() {
-                    entries.insert(.instructions(.init(
-                        segments: instructions.segments + [toolInstructions],
-                        toolDefinitions: instructions.toolDefinitions
-                    )), at: 0)
-                }
-            } else {
-                entries.insert(.instructions(.init(segments: [toolInstructions], toolDefinitions: [])), at: 0)
             }
         }
         return Transcript(entries: entries)

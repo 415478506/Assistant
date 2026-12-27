@@ -93,6 +93,7 @@ actor QuestionBankStatistics: ChatStatisticsAnswering {
     /// 在日志里完全看不见，只能靠调用方那句代记去猜 —— 调用方一改日志，证据就没了。
     func answer(for request: StreamRequest) async -> String? {
         let raw = request.messages.last?.content ?? ""
+        
         telemetry.log("[RAG][题库统计] begin: query=\(String(reflecting: raw))")
 
         // 统计分支也要看到改写后的句子：「江苏省有几道题？」之后接「上海呢？」，
@@ -116,8 +117,7 @@ actor QuestionBankStatistics: ChatStatisticsAnswering {
             telemetry.log("[RAG][题库统计] skip: not a bank query, fall through to retrieval")
             return nil
         }
-        // ↓ 后面的逻辑一行不用改，`query` 就是这句改写后的
-
+      
         let answer = await statAnswer(intent: intent, query: query)
         telemetry.log("[RAG][题库统计] emit: retrieval=false, LLM=false, answer=\(String(reflecting: answer))")
         return answer
@@ -252,10 +252,8 @@ actor QuestionBankStatistics: ChatStatisticsAnswering {
         do {
             let repository = try await MainActor.run { try QuestionRepository.shared() }
             questions = repository
-            telemetry.log("[RAG][题库统计] question repository ready")
             return repository
         } catch {
-            telemetry.log("[RAG][题库统计] question repository unavailable: \(error)")
             return nil
         }
     }

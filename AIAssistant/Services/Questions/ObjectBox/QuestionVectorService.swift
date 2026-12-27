@@ -191,7 +191,7 @@ actor QuestionVectorService {
             debugLog("[RAG][Vector] skip: empty query or topK <= 0")
             return []
         }
-        debugLog("[Recall] ----- begin: chars=\(query.count), topK=\(topK), "
+        debugLog("[RAG][search] query=\(query), topK=\(topK), "
             + "subject=\(subject.map { String($0.rawValue) } ?? "-"), "
             + "section=\(section.map(String.init) ?? "-"), "
             + "kind=\(kind.map { String($0.rawValue) } ?? "-") -----")
@@ -200,17 +200,6 @@ actor QuestionVectorService {
         let preview = try await embedder.embed(query)
         try validate(preview)
         debugLog("[RAG][Embedding] model=\(preview.modelIdentifier), revision=\(preview.revision), dimensions=\(preview.vector.count), elapsed=\(String(format: "%.3f", Date().timeIntervalSince(embedStart)))s")
-
-        guard let first = try store.firstEntry() else {
-            debugLog("[RAG][Index] empty; no nearest search")
-            return []
-        }
-        guard first.modelIdentifier == preview.modelIdentifier,
-              first.revision == preview.revision,
-              first.algorithm == QuestionEmbeddingText.algorithm else {
-            debugLog("[RAG][Index] incompatible: stored=\(first.modelIdentifier)#\(first.revision)#\(first.algorithm), query=\(preview.modelIdentifier)#\(preview.revision)#\(QuestionEmbeddingText.algorithm)")
-            throw QuestionVectorError.indexOutOfDate
-        }
 
         // 一条向量已代表一组地区副本，limit 就是候选组数，
         // 不再需要为「一题多片段」放大窗口（旧值 topK*64=512 会捞回上千道题）。

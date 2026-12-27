@@ -1,13 +1,6 @@
-//
-//  SearchQuestionsTool.swift
-//  AIAssistant
-//
-//  Created by Agent on 2026/12/26.
-//
 
 import Foundation
 import FoundationModels
-
 
 // MARK: - 条件找题：唯一一个由模型决定调用、并由模型填参数的工具
 
@@ -20,16 +13,15 @@ import FoundationModels
 /// 「河南卷里摩托车能不能上高速，是哪道题」这句话里没有任何一层能用 if 拆出
 /// keywords / region / subject —— 模型读完句子自己填，代码只负责执行。
 ///
-/// 模型产出参数 → 代码按参数查库 → 把查到的题交回模型转述，这条闭环就是
-/// 面试时「哪里用了 Function Calling」的那个实例。
+/// 模型产出参数 → 代码按参数查库 → **代码写正文**，这条链路就是
+/// 面试时「哪里用了 Function Calling」的那个实例：
+/// 模型只做它不可替代的那一步（自然语言 → 参数），剩下的都能写成函数。
 @available(iOS 27.0, macOS 27.0, *)
 nonisolated struct SearchQuestionsTool: ToolInvocationPolicy {
     let name = "search_questions"
     let description = """
-    按考点、地区、科目在驾考题库里找题。用户没有报题号、而是用条件找题时调用：\
-    「帮我找几道关于爆胎的题」「科一里超速的有哪些」「河南卷里摩托车能不能上高速，是哪道题」。
-    keywords 只填考点本身（如「爆胎」「摩托车 上高速」）；地区填 region，科目填 subject，\
-    不要把「河南卷」「科目一」「的题」写进 keywords。
+    按考点在驾考题库里找题。用户没有报题号、而是用条件找题时调用。
+    keywords 只填用户原话里的考点词，不加地区、不加科目、不写整句。
     """
 
     /// 本轮用户原话。工具只拿得到模型填的参数，参数填错时没有第二份参照，
@@ -39,8 +31,8 @@ nonisolated struct SearchQuestionsTool: ToolInvocationPolicy {
     @Generable
     struct Arguments {
         @Guide(description: """
-        从用户原话里摘出的考点词，只写考点本身，不要把地区、科目、「的题」放进来。\
-        例：问「帮我找几道关于爆胎的题」填「爆胎」；问「河南卷里摩托车能不能上高速」填「摩托车 上高速」。
+        从用户原话里摘出的考点词，只保留原话出现过的词：不要改写、不要补充原话没有的词；\
+        去掉地区名、科目名，以及「的题」「卷」「有哪些」这类范围词。
         """)
         var keywords: String
 
@@ -61,9 +53,9 @@ nonisolated struct SearchQuestionsTool: ToolInvocationPolicy {
         let rawKeywords = arguments.keywords.trimmingCharacters(in: .whitespacesAndNewlines)
         let rawRegion = arguments.region?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let rawSubject = arguments.subject?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let limit = min(max(arguments.count ?? 3, 1), Self.maxCount)
         let original = Self.currentQuestion
-
+        let limit = Self.countLimit(from: original)
+        
         // 这一行是「模型确实填了参数」的唯一证据：这些值不可能由代码从原话里推出来。
         ChatTelemetry.shared.log("[Tool] search_questions args: keywords=\(String(reflecting: rawKeywords)), "
             + "region=\(String(reflecting: rawRegion)), subject=\(String(reflecting: rawSubject)), "
@@ -80,18 +72,16 @@ nonisolated struct SearchQuestionsTool: ToolInvocationPolicy {
         // 一条都过不了 maxDistance，最后只能回「没找到」。
         // 但地区、科目本来就能用规则从原话判，所以代码兜底，不指望模型一次填对。
         let cleanedKeywords = Self.cleanKeywords(rawKeywords)
-        let keywords: String
-        if cleanedKeywords.count >= 2, !Self.isScopeOnly(cleanedKeywords, sections: sections) {
-            keywords = cleanedKeywords
-        } else {
-            keywords = Self.cleanKeywords(original)
-            ChatTelemetry.shared.log("[Tool] search_questions repair keywords: "
-                + "\(String(reflecting: rawKeywords)) -> \(String(reflecting: keywords))（原值不是考点词）")
+        let fromQuestion = Self.cleanKeywords(original)
+        let keywords = fromQuestion.count >= 2 ? fromQuestion : cleanedKeywords
+        if keywords != cleanedKeywords {
+            ChatTelemetry.shared.log("[Tool] search_questions keywords from question: "
+                        + "model=\(String(reflecting: rawKeywords)) -> \(String(reflecting: keywords))")
         }
         guard keywords.count >= 2 else {
             ChatTelemetry.shared.log("[Tool] search_questions rejected: no usable keywords")
-            return "没拿到可检索的考点词。keywords 要填题目里的考点本身，"
-                + "例如用户问「河南卷里摩托车能不能上高速」，keywords 填「摩托车 上高速」，地区填「河南」。"
+            return "没拿到可检索的考点词。keywords 要填用户原话里的考点本身，"
+            + "不要填整句，也不要把地区、科目放进去。"
         }
 
         // 地区：模型填的必须是题库认得的地区名，否则从原话解析（「河南」→ 郑州卷）。
@@ -109,21 +99,23 @@ nonisolated struct SearchQuestionsTool: ToolInvocationPolicy {
             }
         }
 
-        // 科目：模型填的不像科目就丢掉，再只认原话里明确的「科目一 / 科四」。
-        let modelSubject = Self.subject(from: rawSubject)
-        let subject = modelSubject ?? Self.subjectInSentence(original)
-        if modelSubject == nil, let subject {
-            ChatTelemetry.shared.log("[Tool] search_questions repair subject: "
-                + "\(String(reflecting: rawSubject)) -> \(Self.subjectTitle(subject))")
+        // 科目只认原话：0.6B 会在原话没提科目时凭空填「科目一」（实测「有哪些摩托车爆胎的题」
+        // 填了 subject="科目一"，于是用户只拿到一道科一题）。「科目一/科四」是能写成规则的槽位，
+        // 判出来才用，判不出来就是不限，不问模型。
+        let subject = Self.subjectInSentence(original)
+        if let raw = Self.subject(from: rawSubject), raw != subject {
+            ChatTelemetry.shared.log("[Tool] search_questions drop subject: "
+                + "\(String(reflecting: rawSubject)) 不是原话里的科目")
         }
 
         var matches: [QuestionRepository.Match]
         do {
+            let topK = min(limit + 8, RAGConfiguration.candidateCount)
             matches = try await repository.search(
                 keywords,
                 // 科目不在向量层过滤（向量组里没有科目维度），多要两条给下面的过滤留余量。
                 resolvedSection: resolvedSection,
-                topK: subject == nil ? limit : limit + 2,
+                topK: topK,
                 maxDistance: RAGConfiguration.maxDistance
             )
         } catch {
@@ -146,15 +138,39 @@ nonisolated struct SearchQuestionsTool: ToolInvocationPolicy {
             + "id@distance=" + matches.map { "\($0.question.id)@\(String(format: "%.4f", $0.distance))" }
                 .joined(separator: ", "))
 
-        guard !matches.isEmpty else {
-            return "题库里没有检索到「\(keywords)」相关的题"
+        // 正文由代码写：工具轮没有第二次生成，`call` 的返回值就是用户看到的正文。
+        //
+        // 检索结果一旦落定，正文就是参数的确定性函数：0 条说没有、1 条列一条、N 条列 N 条。
+        // 这里没有一步需要语言模型，而模型每一次参与都以不同形式出错（编题 / 说没有 / 改写题干）。
+        let answer: String
+        if matches.isEmpty {
+            answer = "题库里没有检索到「\(keywords)」相关的题"
                 + "（\(Self.scopeText(region: regionLabel, resolvedSection: resolvedSection, subject: subject))）。"
                 + "可以换成更短的主题词再问一次，例如「爆胎」「超速」「酒驾」；"
                 + "也可以直接报题号，我把原题和解析调出来。"
+        } else {
+            answer = Self.renderAnswer(matches, region: regionLabel,
+                                       resolvedSection: resolvedSection, subject: subject)
         }
-        return Self.render(matches, region: regionLabel, resolvedSection: resolvedSection,
-                           subject: subject, keywords: keywords)
+        ChatTelemetry.shared.log("[Tool] search_questions answer: "
+            + "hits=\(matches.count), chars=\(answer.count)")
+        return answer
     }
+    
+    /// 要几道题：原话里写了「3 道」「五题」就照填，其余一律 3。
+    ///
+    /// 模型填的 count 不作数 —— 实测「有哪些…」它填 1，把 TopK 也一起压到 3。
+    /// 数量是纯规则活，问不问模型都不影响结果，索性不问。
+    static func countLimit(from text: String) -> Int {
+        let numerals: [Character: Int] = ["一": 1, "两": 2, "二": 2, "三": 3, "四": 4, "五": 5]
+        if let range = text.range(of: "[0-9一二两三四五]\\s*[道个条]", options: .regularExpression),
+           let head = text[range].first,
+           let value = numerals[head] ?? head.wholeNumberValue {
+            return min(max(value, 1), maxCount)
+        }
+        return 3
+    }
+
 }
 
 @available(iOS 27.0, macOS 27.0, *)
@@ -169,11 +185,6 @@ extension SearchQuestionsTool {
         let text = ToolRequirement.userFacingQuestion(prompt).filter { !$0.isWhitespace }
         guard !text.isEmpty else { return false }
 
-        // 「第2道」「题号 329724」是确定性的按题取文，交给 get_question 直答。
-        guard !GetQuestionTool().requiresInvocation(for: prompt) else {
-            ChatTelemetry.shared.log("[Tool] search_questions skip: 题号类请求归 get_question")
-            return false
-        }
         guard !ChatRequestPolicy.isSmallTalk(text) else { return false }
 
         if let marker = Self.searchMarkers.first(where: { text.contains($0) }) {
@@ -202,32 +213,37 @@ extension SearchQuestionsTool {
 private extension SearchQuestionsTool {
     /// 交回给模型的数据。一行一道、字段用自然词：
     /// 嵌套 JSON 的 key 名会被 0.6B 抄进正文（实测出现过「（原题溯源：事实依据）」）。
-    static func render(
+    /// 直接给用户看的正文：抬头不是「命中 N 道」这种工具视角的说法。
+    /// 空行分段：气泡是 MarkdownUI 渲染的，单个 \n 会被折叠成空格。
+    static func renderAnswer(
         _ matches: [QuestionRepository.Match],
         region: String,
         resolvedSection: Int?,
-        subject: Question.Subject?,
-        keywords: String
+        subject: Question.Subject?
     ) -> String {
-        var lines: [String] = [
-            "命中 \(matches.count) 道｜\(scopeText(region: region, resolvedSection: resolvedSection, subject: subject))"
-                + "｜主题「\(keywords)」",
+        let scope = scopeText(region: region, resolvedSection: resolvedSection, subject: subject)
+        var lines = [
+            matches.count == 1 ? "题库里是这道（\(scope)）：" : "题库里是这 \(matches.count) 道（\(scope)）：",
         ]
         for (index, match) in matches.enumerated() {
-            let item = match.question
-            var head = "第\(index + 1)道｜\(kindTitle(item.kind))"
-            if let name = item.sectionName, !name.isEmpty {
-                head += "｜\(name)"
-            }
-            lines.append(head)
-            lines.append("题干：" + (item.ask ?? ""))
-            lines.append("答案：" + answerText(item))
-            let explanation = clip(item.explanation)
-            if !explanation.isEmpty {
-                lines.append("解析：" + explanation)
-            }
+            lines.append(contentsOf: itemLines(match, index: index))
         }
-        return lines.joined(separator: "\n")
+        return lines.joined(separator: "\n\n")
+    }
+
+    /// 一道题占几行：题干、答案、解析（首句）。
+    static func itemLines(_ match: QuestionRepository.Match, index: Int) -> [String] {
+        let item = match.question
+        var head = "第\(index + 1)道｜\(kindTitle(item.kind))"
+        if let name = item.sectionName, !name.isEmpty {
+            head += "｜\(name)"
+        }
+        var lines = [head, "题干：" + (item.ask ?? ""), "答案：" + answerText(item)]
+        let explanation = clip(item.explanation)
+        if !explanation.isEmpty {
+            lines.append("解析：" + explanation)
+        }
+        return lines
     }
 
     /// 「河南」「科目一」这类范围说明。地区没识别出来时如实说按全国找，
@@ -264,7 +280,27 @@ private extension SearchQuestionsTool {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return "" }
         let first = trimmed.split(whereSeparator: { "。；！？".contains($0) }).first.map(String.init) ?? trimmed
-        return String(first.prefix(limit))
+        guard first.count > limit else { return first }
+        // 超长时头尾都留：条例类解析的结论在句末（「……不得进入高速公路」），
+        // 只截头会剩一串车辆类型，读者看完不知道结论是什么。
+        // 两端都退到标点：「全挂拖斗车、摩托…」这种切在词中间的读起来像笔误。
+        let head = Self.dropTailPartial(String(first.prefix(limit - 25)))
+        let tail = Self.dropHeadPartial(String(first.suffix(25)))
+        return "\(head)…\(tail)"
+    }
+
+    /// 末尾停在半个词上时，退到最近的标点。
+    private static func dropTailPartial(_ text: String) -> String {
+        guard let index = text.lastIndex(where: { "、，：；, ".contains($0) }) else { return text }
+        return String(text[..<index])
+    }
+
+    /// 开头起在半个词上时，跳到最近的标点之后。只在标点很近时才跳，
+    /// 否则会把整句前半段丢掉。
+    private static func dropHeadPartial(_ text: String) -> String {
+        guard let index = text.firstIndex(where: { "、，：；, ".contains($0) }),
+              text.distance(from: text.startIndex, to: index) < 6 else { return text }
+        return String(text[text.index(after: index)...])
     }
 
     static func subject(from raw: String?) -> Question.Subject? {

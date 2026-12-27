@@ -14,7 +14,7 @@ nonisolated func debugLog(_ message: @autoclosure () -> String) {
 ///
 /// 为什么两处都留：文件是全量、可导出，但一次演示有几十行，在手机上翻不到本次那几条；
 /// 内存只保留当前这一轮，按钮点开就是刚才那次请求的完整链路。
-/// 文件与面板都按 `──── turn 时间 ────` 分段，控制台也打印同一条分隔线。
+/// 文件与面板都按 `──── begin 时间 ────` 分段，控制台也打印同一条分隔线。
 ///
 /// 只在 Debug 构建真正收到日志（debugLog 本身是 #if DEBUG），
 /// 所以 Release 包里既没有文件 IO，也不会泄漏提示词。
@@ -49,7 +49,7 @@ nonisolated final class LocalLog: @unchecked Sendable {
         turnLines.removeAll(keepingCapacity: true)
         turnTruncated = false
         lock.unlock()
-        let separator = "──── turn \(Self.stamp()) ────"
+        let separator = "──── begin \(Self.stamp()) ────"
         #if DEBUG
         // 分隔线也要打到控制台，否则控制台和文件对不上轮次。
         Swift.print(separator)

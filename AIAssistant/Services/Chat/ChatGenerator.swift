@@ -1,8 +1,28 @@
 import Foundation
 
+/// 模型产出的一次工具调用。只带值类型，方便跨 actor 边界。
+///
+/// 不直接传 `GeneratedContent`：可发送性未在本工程的 SDK 上验证，
+/// 传它的 JSON 表示，接收侧再还原，代价是一次解析。
+@available(iOS 27.0, macOS 27.0, *)
+nonisolated struct ToolSelection: Sendable {
+    let name: String
+    let argumentsJSON: String
+}
+
 @available(iOS 27.0, macOS 27.0, *)
 nonisolated protocol ChatGenerating: Sendable {
     func stream(route: ChatRoute, request: StreamRequest) async -> AsyncThrowingStream<String, Error>
+
+    /// 只产出一次工具调用，不生成正文。
+    /// 不支持参数抽取的实现返回 nil，由调用方降级。
+    func selectTool(request: StreamRequest) async throws -> ToolSelection?
+}
+
+@available(iOS 27.0, macOS 27.0, *)
+extension ChatGenerating {
+    /// 远程实现没有工具能力：回退过来的请求只能按普通问答处理。
+    func selectTool(request: StreamRequest) async throws -> ToolSelection? { nil }
 }
 
 /// 统一接入本地与远程流；本地尚未输出正文时可回退远程。
@@ -34,6 +54,12 @@ actor ChatGenerator: ChatGenerating {
             }
             continuation.onTermination = { @Sendable _ in task.cancel() }
         }
+    }
+
+    /// 工具轮只做参数抽取：这一路不产出正文，所以没有本地失败回退远程这一步
+    /// —— 远程没有工具，回退过去只会得到一段不带工具的编造答案。
+    func selectTool(request: StreamRequest) async throws -> ToolSelection? {
+        try await local.selectTool(request: request)
     }
 
     private func produce(

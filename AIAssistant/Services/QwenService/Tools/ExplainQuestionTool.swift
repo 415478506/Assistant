@@ -7,10 +7,12 @@ import FoundationModels
 /// 「第 2 道详细讲讲」。这句话没有地区也没有知识主题，走向量检索只能靠猜，
 /// 猜中哪一条全看最近邻排序。按题号直查是确定性的。
 @available(iOS 27.0, macOS 27.0, *)
-nonisolated struct GetQuestionTool {
+nonisolated struct ExplainQuestionTool {
    
     private static let database: QuestionDatabase? = try? QuestionDatabase.bundled()
 
+    let citations: [QuestionCitation]
+    
     /// 题号查询的答案完全确定：题型、题干、答案、解析都在库里，没有需要模型生成的成分。
     /// 直接从用户原话抽题号并查库，绕开模型——0.6B 转述题库原文会套
     /// 「结论：正确 / 理由：…」的判断题模板，还会编造引用编号。
@@ -70,17 +72,35 @@ nonisolated struct GetQuestionTool {
         case nil: "题目"
         }
     }
+    
+    func answer(for prompt: String) async -> String? {
+        
+        ChatTelemetry.shared.log("[RAG][explain_question] begin")
+        
+        if self.requiresInvocation(for: prompt) {
+            if let id = await self.citedQuestionID(for: prompt),
+               let answer = try? await ExplainQuestionTool.directAnswer(for: "题号 \(id)") {
+                ChatTelemetry.shared.log("[RAG][explain_question] explain: answer id=\(id)")
+                return answer
+            }
+            if let answer = try? await ExplainQuestionTool.directAnswer(for: prompt) {
+                ChatTelemetry.shared.log("[RAG][explain_question] explain: answer")
+                return answer
+            }
+        }
+        
+        ChatTelemetry.shared.log("[RAG][explain_question] off")
+        return nil
+    }
 }
 
 @available(iOS 27.0, macOS 27.0, *)
-extension GetQuestionTool {
+extension ExplainQuestionTool {
     
     /// 只在用户明确点名某一道题时触发。
     /// 落空不主动兜底：普通答疑仍然走向量检索，工具只负责「第几道」和「题号」这两种确定性请求。
     nonisolated func requiresInvocation(for prompt: String) -> Bool {
-        // 和 pick_questions 一样只判用户原话，并且先去空白：
-        // 用户实际会打成「第 2 题」，带空格的正则匹配不上。
-        let text = ToolRequirement.userFacingQuestion(prompt).filter { !$0.isWhitespace }
+        let text = prompt
         guard !text.isEmpty else { return false }
         // 「第2道」「第2题」「第3条」「第十题」。range(of:) 默认是字面量搜索，
         // 不显式给 .regularExpression 的话这段正则永远匹配不到——
@@ -93,5 +113,23 @@ extension GetQuestionTool {
         // 用户自己报出的六位题号；同样必须显式 .regularExpression
         if text.range(of: "[0-9]{6}", options: .regularExpression) != nil { return true }
         return false
+    }
+    
+    /// 「解释第一题」「题目二讲一下」「引用 3」→ 上一条回答里第 N 条引用的真实题号。
+    /// 这类问句里的「第一题」不是题库题号，而是上文 [1]，所以只在上轮引用里找。
+    private func citedQuestionID(for query: String) -> Int64? {
+        // 必须先有「题 / 道 / 引用」这类词，否则「第一次开车」会被当成引用 1。
+        guard query.contains("题") || query.contains("道") || query.contains("引用") else { return nil }
+        let chinese: [Character: Int] = ["一": 1, "二": 2, "三": 3, "四": 4, "五": 5]
+        let text = query.replacingOccurrences(of: " ", with: "")
+        for marker in ["题目", "第", "引用"] {
+            guard let range = text.range(of: marker),
+                  let first = text[range.upperBound...].first else { continue }
+            guard let index = chinese[first] ?? first.wholeNumberValue,
+                  (1...5).contains(index),
+                  citations.indices.contains(index - 1) else { continue }
+            return citations[index - 1].question.id
+        }
+        return nil
     }
 }
