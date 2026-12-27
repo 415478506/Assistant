@@ -31,6 +31,16 @@
 
 ---
 
+## 演示
+
+真机录屏：提问 → 端侧流式生成 → 底部参考题目卡片。
+
+![提问 → 端侧生成 → 参考题目卡片](demo.gif)
+
+完整流程 91 秒，含按题号取题、条件找题、地区切换与题库统计：[demo.mp4](demo.mp4)
+
+---
+
 ## 架构
 
 ### 一次请求的完整链路
@@ -155,6 +165,8 @@ AIAssistant/
 | `BgeSmallZh.mlmodelc` | App Bundle | 需自行放入（bge-small-zh-v1.5 转 Core ML，CLS pooling + L2 归一化） |
 | `qwen3_0_6b_mixed_4bit_8bit_static.bundle` | App Bundle | 需自行放入 |
 
+**仓库资源**：`demo.gif`（10 秒预览）、`demo.mp4`（H.264 完整录屏，浏览器可直接播放）。
+
 **首次运行**：`QuestionIndexCoordinator` 校验索引指纹，首次后台全量同步 3566 组向量，完成后写入 `UserDefaults`，之后启动跳过；端侧模型冷启动预热较慢（实测首轮 179s、二次 19s），演示前先跑一句把它热起来。
 
 **云端**：`RemoteService` 需要自行配置服务地址（当前仓库内为占位地址，未接后端）。协议与 OpenAI 风格 SSE 一致（`choices[0].delta.content`），只承担 `borderline` / `outOfDomain` 的兜底与长回答，不需要实现工具能力。
@@ -227,3 +239,4 @@ AIAssistant/
 
 代码以 MIT 协议开源（`LICENSE` 待补）；题库数据不在授权范围内。
 
+> （注：部分内容由豆包 AI 生成）
